@@ -7,7 +7,7 @@
     "portable": true,
     "source": "src/rcrst.cpp"
   },
-  "captured_utc": "2026-07-18T17:12:24.383812+00:00",
+  "captured_utc": "2026-07-18T17:50:15.231706+00:00",
   "checksum_or_signature_gate": false,
   "compiler": {
     "command": [
@@ -27,7 +27,7 @@
       ],
       "exit_code": 0,
       "stderr": "",
-      "stdout": "8faa908d6f0f9e50c3ec89c55a229e61c66346f6\n"
+      "stdout": "bb4e95c0e084651d3ae488239888749a93a35198\n"
     },
     "status_command": {
       "command": [
@@ -37,7 +37,7 @@
       ],
       "exit_code": 0,
       "stderr": "",
-      "stdout": "?? .gitignore\n?? CITATION.cff\n?? Makefile\n?? README.md\n?? baselines/\n?? benchmarks/\n?? docs/\n?? evaluation/\n?? formal/\n?? prompts/\n?? results/\n?? src/\n?? tests/\n"
+      "stdout": ""
     }
   },
   "platform": {
