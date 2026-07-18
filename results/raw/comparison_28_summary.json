@@ -1,41 +1,114 @@
 {
   "cases": 28,
   "dataset": "benchmarks/quality_instances.jsonl",
+  "direct_method_references": [
+    "evaluation/pdii_portfolios.json",
+    "evaluation/mspd_mss_portfolios.json"
+  ],
   "normalized_hypervolume": {
     "balanced": {
-      "mean_of_per_case_deltas": 0.0001777411299727589,
-      "sum_of_per_case_deltas": 0.00497675163923725
+      "mean_of_per_case_deltas": 0.003080562473210897,
+      "sum_of_per_case_deltas": 0.08625574924990512
     },
     "fast": {
-      "mean_of_per_case_deltas": -0.0004552835002985624,
-      "sum_of_per_case_deltas": -0.012747938008359747
+      "mean_of_per_case_deltas": 0.002336565797552529,
+      "sum_of_per_case_deltas": 0.0654238423314708
     },
     "provably-good": {
-      "mean_of_per_case_deltas": -0.021562684479813053,
-      "sum_of_per_case_deltas": -0.6037551654347655
+      "mean_of_per_case_deltas": -0.0267076463734694,
+      "sum_of_per_case_deltas": -0.7478140984571432
     },
     "quality": {
-      "mean_of_per_case_deltas": 0.00017886466882705674,
-      "sum_of_per_case_deltas": 0.005008210727157588
+      "mean_of_per_case_deltas": 0.0030813087756232384,
+      "sum_of_per_case_deltas": 0.08627664571745068
     }
   },
+  "reference": "evaluation/baseline_portfolios.json",
   "relation_counts": {
     "balanced": {
-      "dominance": 13,
-      "tie": 15
+      "dominance": 23,
+      "tie": 5
     },
     "fast": {
-      "loss": 12,
-      "mixed": 5,
-      "tie": 11
+      "dominance": 12,
+      "loss": 1,
+      "mixed": 9,
+      "tie": 6
     },
     "provably-good": {
-      "loss": 27,
+      "loss": 26,
+      "mixed": 1,
       "tie": 1
     },
     "quality": {
-      "dominance": 13,
-      "tie": 15
+      "dominance": 23,
+      "tie": 5
+    }
+  },
+  "relation_counts_by_reference": {
+    "balanced": {
+      "mspd-mss-2023-terminal": {
+        "dominance": 23,
+        "tie": 5
+      },
+      "pdii-author-terminal": {
+        "dominance": 25,
+        "tie": 3
+      },
+      "published-union": {
+        "dominance": 23,
+        "tie": 5
+      }
+    },
+    "fast": {
+      "mspd-mss-2023-terminal": {
+        "dominance": 17,
+        "loss": 1,
+        "mixed": 4,
+        "tie": 6
+      },
+      "pdii-author-terminal": {
+        "dominance": 17,
+        "mixed": 7,
+        "tie": 4
+      },
+      "published-union": {
+        "dominance": 12,
+        "loss": 1,
+        "mixed": 9,
+        "tie": 6
+      }
+    },
+    "provably-good": {
+      "mspd-mss-2023-terminal": {
+        "loss": 25,
+        "mixed": 2,
+        "tie": 1
+      },
+      "pdii-author-terminal": {
+        "loss": 17,
+        "mixed": 10,
+        "tie": 1
+      },
+      "published-union": {
+        "loss": 26,
+        "mixed": 1,
+        "tie": 1
+      }
+    },
+    "quality": {
+      "mspd-mss-2023-terminal": {
+        "dominance": 23,
+        "tie": 5
+      },
+      "pdii-author-terminal": {
+        "dominance": 25,
+        "tie": 3
+      },
+      "published-union": {
+        "dominance": 23,
+        "tie": 5
+      }
     }
   },
   "repeats": 1

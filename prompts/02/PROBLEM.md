@@ -1,4 +1,4 @@
-# Rectilinear Cost–Radius Spanning Tree (RCRST)
+# RCRST problem definition
 
 An instance consists of:
 

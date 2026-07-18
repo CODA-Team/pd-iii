@@ -18,6 +18,20 @@ Pareto portfolio for:
 Steiner vertices are not allowed, and overlapping geometric realizations do
 not share length.
 
+## Research conditions
+
+The `prompts/` directory contains the released task specifications for five
+independent investigations, numbered 01 through 05. All five used OpenAI
+GPT-5.6 Sol in Codex with ultra reasoning effort. The model setting was held
+fixed; the task objective and information boundary changed between
+conditions.
+
+These files specify what each investigation was asked to do and allowed to
+inspect. They are not complete model transcripts or worklogs. This repository
+also omits private reference copies, unfinished formalizations, exploratory
+programs that were not retained for reproduction, and full environment
+images.
+
 ## Build and test
 
 Requirements:
@@ -57,13 +71,13 @@ Each parent array is a complete rooted tree. Diagnostics, when requested with
 
 | Mode | Purpose |
 |---|---|
-| `provably-good` | Polynomial-time certified portfolio using a dense Prim MST, the star, and MST height partitions |
+| `certified` | Polynomial-time certified portfolio using a dense Prim MST, the star, and MST height partitions |
 | `fast` | Low-latency empirical portfolio |
 | `balanced` | Stronger small-instance search with a practical time/quality balance |
 | `quality` | Strongest empirical portfolio used by the public 28-case gate |
 
 For distinct terminals whose coordinates fit signed 64-bit integers,
-`provably-good` always returns a tree satisfying
+`certified` always returns a tree satisfying
 
 ```text
 L <= 2 M
@@ -76,9 +90,14 @@ comparison products use `boost::multiprecision::cpp_int`. This certified mode
 rejects wider coordinate tokens explicitly. The empirical modes accept them
 through the documented arbitrary-precision star fallback.
 
-Only `provably-good` carries the universal factor-two guarantee. Claims about
+Only `certified` carries the universal factor-two guarantee. Claims about
 `fast`, `balanced`, and `quality` are empirical and apply only to the
 benchmarks checked into this repository.
+
+The legacy spelling `--mode provably-good` remains an exact alias for
+`--mode certified`.  Frozen raw result files retain the old mode key and
+construction-tag prefix so their recorded provenance and checksums are not
+rewritten.
 
 ## Reproduce the public experiments
 
@@ -121,14 +140,25 @@ nondominated union of:
 
 - classic terminal-only Star/RMST/PD/BRBC/KRY;
 - PD-II from the official 2018 PD-Rev source;
-- the official 2023 MSPD/MSS implementation, exported before Steinerization;
-- the preceding Environment-04 incumbent.
+- the official 2023 MSPD/MSS implementation, exported before Steinerization.
 
 The two recent source trees are included under `baselines/` with their original
 BSD-3-Clause licenses and pinned revisions. Legacy inputs are translated by a
 common offset when needed; this preserves every Manhattan distance. The frozen
 baseline artifact has no comparable same-machine timing data, so this project
 does not claim a runtime ratio against PD-II or MSPD/MSS.
+
+`evaluation/internal_predecessor_union.json` additionally includes the
+Environment-04 incumbent developed within this project. It is retained as a
+separate internal stress test and is not part of the published-method
+reference union or the main experimental comparison.
+
+On the 28 development cases, both `balanced` and `quality` dominate the
+published-method union on 23 cases and tie it on five. Against the individual
+recent methods, each dominates PD-II on 25 cases (three ties) and the
+terminal-export MSPD/MSS frontier on 23 cases (five ties). Full per-mode
+relations and the normalized hypervolume definition are recorded in
+`docs/EVALUATION.md`.
 
 ## Formalization boundary
 
@@ -150,7 +180,7 @@ benchmarks/   quality, held-out, and scaling JSONL datasets
 evaluation/   independent checker and reproducible exporters
 baselines/    redistributable author sources, licenses, and provenance
 formal/       completed sorry-free Lean development
-prompts/      frozen 01, 02-v2, 03-v2, 04, and 05-v2 task contexts
+prompts/      frozen task specifications for conditions 01 through 05
 docs/         algorithm, engineering, evaluation, and audit notes
 results/      frozen raw outputs and tables generated only from raw data
 ```

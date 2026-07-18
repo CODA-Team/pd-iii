@@ -2822,7 +2822,9 @@ Mode parse_mode(int argc, char** argv) {
         if (value == "fast") mode = Mode::Fast;
         else if (value == "balanced") mode = Mode::Balanced;
         else if (value == "quality") mode = Mode::Quality;
-        else if (value == "provably-good") mode = Mode::ProvablyGood;
+        else if (value == "certified" || value == "provably-good") {
+            mode = Mode::ProvablyGood;
+        }
         else throw std::runtime_error("invalid mode");
     }
     return mode;
@@ -2860,7 +2862,7 @@ int main(int argc, char** argv) {
         if (request.wide_coordinate) {
             if (mode == Mode::ProvablyGood) {
                 throw std::runtime_error(
-                    "provably-good requires signed-64-bit coordinates"
+                    "certified mode requires signed-64-bit coordinates"
                 );
             }
             Candidate fallback;
@@ -2896,9 +2898,7 @@ int main(int argc, char** argv) {
                 diagnostics ? &timings : nullptr
             );
         } else if (mode == Mode::Fast) {
-            // The former balanced policy stayed well below the latency target
-            // while strictly covering the old public fast policy, so expose
-            // it as the production fast tier.
+            // Public fast uses the scalable anchor-and-repair schedule.
             portfolio = solve(
                 request.points, request.max_trees, Mode::Balanced,
                 diagnostics ? &timings : nullptr

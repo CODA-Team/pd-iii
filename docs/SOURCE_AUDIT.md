@@ -10,7 +10,7 @@ described in `docs/ALGORITHM.md` and include:
 - KRY/LAST shallow-light constructions;
 - BRBC/MST height partitions;
 - terminal-tree exchange and component reroot neighborhoods;
-- exact Prüfer enumeration for the small cutoff.
+- exact labeled-tree enumeration through Prüfer codes at the small cutoff.
 
 ## Baselines
 

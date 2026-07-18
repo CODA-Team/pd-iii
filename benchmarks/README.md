@@ -1,7 +1,7 @@
 # Benchmarks
 
 - `quality_instances.jsonl`: 28 fixed public frontier cases, 4–32 terminals;
-  this is the immutable recent-baseline gate.
+  this is the immutable published-method gate.
 - `heldout_instances.jsonl`: 50 deterministic geometry/robustness cases,
   6–100 terminals.
 - `scaling_instances.jsonl`: 30 deterministic uniform, clustered, near-line,

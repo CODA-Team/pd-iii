@@ -31,7 +31,7 @@ A schema-specific JSON parser:
 `--diagnostics` emits parsing, metric, anchor, search, filtering, serialization,
 raw-candidate, and returned-tree measurements to stderr only.
 
-`provably-good` explicitly rejects a wide coordinate token. Other modes return
+`certified` explicitly rejects a wide coordinate token. Other modes return
 the documented valid star fallback before fixed-width metric arithmetic.
 
 ## Arithmetic
@@ -93,17 +93,17 @@ Important retained compile-time constants are:
 
 | Constant/policy | Value | Role |
 |---|---:|---|
-| exact Prüfer cutoff | 8 | complete small frontier |
+| exact labeled-tree cutoff | 8 | complete small frontier via Prüfer codes |
 | intensive empirical cutoff | 32 | bounded quality runtime |
-| balanced primary trials | 96 | full primary basin, no companion |
-| quality primary trials | 96 | primary empirical-SOTA basin |
-| centerless companion range | 26–30 | measured complementary basin |
+| balanced primary trials | 96 | full primary search branch, no companion |
+| quality primary trials | 96 | primary empirical-quality branch |
+| companion branch range | 26–30 | centered constructions disabled |
 | centered fixed-MST DP cutoff | 128 | useful bounded construction |
 | quality cap cutoff | 256 | richer moderate-scale anchors |
 | extra MST/BRBC cutoff | 512 | large-scale crossover |
 
-The public `fast` mode invokes the former balanced engine. The internal old
-fast schedule remains available only for lower-mode inheritance when a small
+The public `fast` mode uses the scalable anchor-and-repair policy.  A lighter
+internal schedule is used only for lower-tier inheritance when a small
 `max_trees` limit requires preserving cheap endpoints.
 
 ## Determinism
@@ -119,8 +119,8 @@ At `n=2048`, maximum observed process RSS across five supplied geometries was:
 
 | Mode | Peak RSS |
 |---|---:|
-| provably-good | 2.406 MiB |
-| promoted fast / scalable balanced | 3.625 MiB |
+| certified | 2.406 MiB |
+| fast / scalable balanced | 3.625 MiB |
 | quality | 4.078 MiB |
 
 The intensive small-instance balanced pass stores many explicit candidate

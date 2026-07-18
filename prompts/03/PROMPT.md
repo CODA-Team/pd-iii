@@ -1,4 +1,4 @@
-# V2 local-context task: persist until a polynomial-time RCRST result
+# Local-context task: persist until a polynomial-time RCRST result
 
 ## 0. Non-negotiable boundary contract
 

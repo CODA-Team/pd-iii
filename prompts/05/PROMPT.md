@@ -1,8 +1,5 @@
-# Environment 05 (v2): adaptive C++ engineering synthesis — minimum four active hours, extensible
-
-> v2 change relative to `05_practical_cpp_full_context/PROMPT.md`: the
-> four-hour budget is a minimum, not a cap — extend when needed, never finish
-> shorter.  Everything else is unchanged.
+# Environment 05: adaptive engineering synthesis — minimum four active hours,
+# extensible
 
 ## 0. Mission
 

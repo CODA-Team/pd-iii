@@ -1,7 +1,7 @@
 # Baselines
 
 This directory contains redistributable BSD-3-Clause source for the two recent
-terminal-tree baselines used by the quality comparison:
+published terminal-tree methods used by the quality comparison:
 
 - `pdrev_author/`: PD-Rev / PD-II at the pinned revision documented in
   `PROVENANCE.md`;

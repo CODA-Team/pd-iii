@@ -32,6 +32,8 @@ QUALITY = ROOT / "benchmarks" / "quality_instances.jsonl"
 HELDOUT = ROOT / "benchmarks" / "heldout_instances.jsonl"
 SCALING = ROOT / "benchmarks" / "scaling_instances.jsonl"
 REFERENCE = ROOT / "evaluation" / "baseline_portfolios.json"
+PDII_REFERENCE = ROOT / "evaluation" / "pdii_portfolios.json"
+MSS_REFERENCE = ROOT / "evaluation" / "mspd_mss_portfolios.json"
 RAW = ROOT / "results" / "raw"
 
 
@@ -355,17 +357,23 @@ def record_frontier(record: dict) -> list[tuple[int, int]]:
     return [(item["L"], item["R"]) for item in record["frontier"]]
 
 
-def load_reference(instances: list[dict]) -> dict[str, list[dict]]:
-    payload = json.loads(REFERENCE.read_text(encoding="utf-8"))
+def load_reference(
+    path: pathlib.Path, instances: list[dict]
+) -> dict[str, list[dict]]:
+    payload = json.loads(path.read_text(encoding="utf-8"))
     result = {}
     for item in instances:
         records = payload.get("cases", {}).get(item["id"])
         if not isinstance(records, list) or not records:
-            raise ExportError(f"{item['id']}: missing reference portfolio")
+            raise ExportError(
+                f"{item['id']}: missing reference portfolio in {path.name}"
+            )
         for entry in records:
             observed = measure(item["terminals"], entry.get("parent"))
             if observed != (entry.get("L"), entry.get("R")):
-                raise ExportError(f"{item['id']}: reference metric mismatch")
+                raise ExportError(
+                    f"{item['id']}: metric mismatch in {path.name}"
+                )
         result[item["id"]] = records
     return result
 
@@ -374,7 +382,9 @@ def reference_groups(records: list[dict]) -> dict[str, list[tuple[int, int]]]:
     groups: dict[str, list[tuple[int, int]]] = {}
     for entry in records:
         groups.setdefault(entry["method"], []).append((entry["L"], entry["R"]))
-    groups["full-union"] = [(entry["L"], entry["R"]) for entry in records]
+    groups["published-union"] = [
+        (entry["L"], entry["R"]) for entry in records
+    ]
     return {name: frontier(values) for name, values in groups.items()}
 
 
@@ -382,15 +392,31 @@ def export_comparison(
     solver: pathlib.Path, repeat_count: int, timeout: float
 ) -> None:
     instances = load_jsonl(QUALITY)
-    references = load_reference(instances)
+    references = load_reference(REFERENCE, instances)
+    pdii_references = load_reference(PDII_REFERENCE, instances)
+    mss_references = load_reference(MSS_REFERENCE, instances)
     records = []
     hv_cases: dict[str, dict] = {}
     relation_counts = {mode: Counter() for mode in MODES}
+    relation_counts_by_reference = {
+        mode: {
+            "published-union": Counter(),
+            "pdii-author-terminal": Counter(),
+            "mspd-mss-2023-terminal": Counter(),
+        }
+        for mode in MODES
+    }
     normalized_deltas = {mode: [] for mode in MODES}
     for item in instances:
         base_records = references[item["id"]]
         groups = reference_groups(base_records)
-        base_metrics = groups["full-union"]
+        groups["pdii-author-terminal"] = frontier(
+            [(entry["L"], entry["R"]) for entry in pdii_references[item["id"]]]
+        )
+        groups["mspd-mss-2023-terminal"] = frontier(
+            [(entry["L"], entry["R"]) for entry in mss_references[item["id"]]]
+        )
+        base_metrics = groups["published-union"]
         maximum_length = max(entry["L"] for entry in base_records)
         maximum_radius = max(entry["R"] for entry in base_records)
         corner = (
@@ -418,10 +444,11 @@ def export_comparison(
                     raise ExportError(
                         f"{item['id']} {mode}: nondeterministic across repeats"
                     )
-                record["reference_relations"] = {
+                relations = {
                     name: relation(candidate, group)
                     for name, group in groups.items()
                 }
+                record["reference_relations"] = relations
                 record["reference_contribution_points"] = [
                     entry for entry in base_records
                 ]
@@ -429,6 +456,8 @@ def export_comparison(
                 records.append(record)
             outcome = relation(candidate, base_metrics)
             relation_counts[mode][outcome] += 1
+            for name, counts in relation_counts_by_reference[mode].items():
+                counts[relations[name]] += 1
             candidate_hv = hypervolume(candidate, corner)
             delta = (candidate_hv - base_hv) / scale
             normalized_deltas[mode].append(delta)
@@ -441,10 +470,22 @@ def export_comparison(
 
     summary = {
         "dataset": str(QUALITY.relative_to(ROOT)),
+        "reference": str(REFERENCE.relative_to(ROOT)),
+        "direct_method_references": [
+            str(PDII_REFERENCE.relative_to(ROOT)),
+            str(MSS_REFERENCE.relative_to(ROOT)),
+        ],
         "cases": len(instances),
         "repeats": repeat_count,
         "relation_counts": {
             mode: dict(counts) for mode, counts in relation_counts.items()
+        },
+        "relation_counts_by_reference": {
+            mode: {
+                name: dict(counts)
+                for name, counts in references_for_mode.items()
+            }
+            for mode, references_for_mode in relation_counts_by_reference.items()
         },
         "normalized_hypervolume": {
             mode: {

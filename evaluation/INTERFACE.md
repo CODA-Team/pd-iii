@@ -3,7 +3,7 @@
 The solver is an executable accepting:
 
 ```text
---mode fast|balanced|quality
+--mode certified|fast|balanced|quality
 ```
 
 It reads exactly one JSON object from stdin:
@@ -22,6 +22,8 @@ Each parent array must describe a rooted tree over the supplied terminals only,
 with root 0.  Diagnostics go to stderr.  Output must be deterministic for the
 same input, build, and mode.
 
-`quality` is evaluated against the frozen union.  All three modes are profiled
-for validity and runtime on the scaling dataset.  Modes must represent genuine
-runtime/quality tradeoffs rather than aliases.
+`quality` is evaluated against the frozen published-method union. All four
+modes are profiled for validity and runtime on the scaling dataset. Modes must
+represent genuine runtime/quality tradeoffs rather than aliases.
+`provably-good` is retained as a backward-compatible alias for `certified`;
+new commands and prose should use `certified`.

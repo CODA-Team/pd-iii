@@ -1,4 +1,4 @@
-# Mandatory Environment 05 instructions
+# Environment 05 instructions
 
 - Read and obey `PROMPT.md` before doing work.
 - You may read all files in this package and all records/artifacts in sibling

@@ -9,19 +9,23 @@ tree, and stores every command, output, time, and peak RSS in
 python3 evaluation/run_ablation.py --solver-source src/rcrst.cpp
 ```
 
+All relations and hypervolume deltas below use the published-method union:
+
 | Variant | Compile-time change | Dominance | Tie | Mixed | Loss | HV delta (sum) |
 |---|---|---:|---:|---:|---:|---:|
-| production | none | 13 | 15 | 0 | 0 | **0.00500821072716** |
-| construction-only | remove heuristic search | 0 | 6 | 1 | 21 | -0.128689657284 |
-| fixed-light | remove intensive small-case tier | 0 | 13 | 5 | 10 | -0.0117202299992 |
-| no-deep-search | remove deep search stage | 9 | 16 | 2 | 1 | 0.00204823103982 |
-| no-component-exchange | remove component reroot exchange | 8 | 16 | 4 | 0 | 0.00432531273949 |
-| reduced-starts | reduce basin trials and seed caps | 12 | 15 | 1 | 0 | 0.00497058667572 |
+| production | none | 23 | 5 | 0 | 0 | **+0.0863** |
+| construction-only | remove heuristic search | 1 | 9 | 8 | 10 | -0.0589 |
+| scalable tier only | remove intensive small-case tier | 12 | 7 | 9 | 0 | +0.0665 |
+| no-deep-search | remove deep search stage | 20 | 6 | 2 | 0 | +0.0840 |
+| no-component-exchange | remove component reroot exchange | 23 | 5 | 0 | 0 | +0.0857 |
+| reduced-starts | reduce search trials and seed caps | 23 | 5 | 0 | 0 | +0.0862 |
 
-The production variant is the only row that simultaneously has no mixed/loss
-cases and achieves the strongest aggregate gain. Times are retained per case,
-not copied from this table; the current host was under variable load during
-the ablation, so only same-run rows should be compared.
+Production has the largest aggregate gain, but the nearly unchanged
+`reduced-starts` result and the no-loss `no-component-exchange` result show
+that the final portfolio is not explained by any single expensive operator.
+Times are retained per case, not copied from this table; the current host was
+under variable load during the ablation, so only same-run rows should be
+compared.
 
 The complete compiler command and macro list for every variant are stored in
 `results/raw/ablation_compile_log.json`.

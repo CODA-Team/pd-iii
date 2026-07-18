@@ -91,7 +91,22 @@ R <= 2Delta.
 
 For a singleton, the unique tree has `L=R=M=Delta=0`.
 
-## `provably-good` mode
+## Shared theorem-derived core
+
+Every public mode constructs and exactly remeasures the canonical MST, the
+terminal star, and the balanced `H=Delta` height partition before any
+mode-specific work. The modes then diverge:
+
+- `certified` adds the sparse height sweep and uses a selector that must
+  retain the factor-two witness or an exact Pareto dominator;
+- `fast`, `balanced`, and `quality` continue from the same candidate pool with
+  additional anchors and bounded search, but their empirical selector may
+  trade the witness away when the output cap is small.
+
+Thus the practical policies extend the certified construction; they do not
+inherit its universal guarantee.
+
+## `certified` mode
 
 This mode is deterministic and polynomial. It builds:
 
@@ -157,49 +172,56 @@ Bounded improvement layers include:
 For a fixed move budget, subtree descent is `O(b n^2)`. A complete component
 pass can be `O(n^3)` and is restricted to the small intensive tier.
 
-For `n<=8`, quality-family policies enumerate all `n^(n-2)` Prüfer sequences,
-orient each tree at terminal 0, exactly measure it, and retain the exact Pareto
-frontier.
+For `n<=8`, quality-family policies enumerate all labeled trees exactly.
+They use the Prüfer bijection: a sequence of `n-2` terminal indices uniquely
+encodes one labeled tree, and every labeled tree has exactly one such code.
+The implementation decodes all `n^(n-2)` sequences, orients each tree at
+terminal 0, exactly measures it, and retains the exact Pareto frontier.  For
+example, on terminals `0,1,2,3`, the code `(1,1)` is the star centered at
+terminal `1`.
 
 ## Production policies
 
-### `provably-good`
+### `certified`
 
 Certified factor-two mode described above. This is the preferred choice when
 the guarantee matters.
 
 ### `fast`
 
-The public fast interface now runs the former balanced policy. It uses expanded
-anchor grids, BRBC, several MST ties, centered-MST candidates through `n=128`,
-cap repair through `n=128`, and bounded repair through `n=40`.
-
-This policy covered the former fast output on every held-out case and remained
-well below one second through the supplied `n=2048` scale. The old fast policy
-remains only as an internal lower-cost anchor for truncated inheritance.
+Fast uses expanded anchor grids, BRBC, several MST ties, centered-MST
+candidates through `n=128`, cap repair through `n=128`, and bounded repair
+through `n=40`.
 
 ### `balanced`
 
-For `n<=32`, balanced runs the full centered primary quality basin with a fixed
-96 deterministic perturbation trials, but excludes the centerless companion.
-This global setting was tuned against the supplied full recent union; there is
-no case-ID or coordinate-signature branch.
+For `n<=32`, balanced runs the full primary quality search branch with 96
+deterministic perturbation trials, but excludes the companion branch.
+This global setting was tuned on the supplied 28-case development set; there
+is no case-ID or coordinate-signature branch. The separate Environment-04
+portfolio is retained only as an internal predecessor stress test and is
+excluded from the published-method comparison.
 
-Above `n=32`, balanced uses the promoted former-balanced scalable engine. Thus
-small instances receive the stronger practical frontier, while large
-instances keep bounded latency and memory.
+Above `n=32`, balanced uses the scalable anchor-and-repair policy. Thus small
+instances receive the stronger practical frontier, while large instances keep
+bounded latency and memory.
 
 ### `quality`
 
 Quality retains all balanced mechanisms plus:
 
 - the full centered intensive tier through `n=32`;
-- a second centerless basin for `26<=n<=30`;
+- a second, independently budgeted search branch for `26<=n<=30`, with
+  centered constructions disabled;
 - exact MST-edge-feature budgets for that companion;
 - the richer quality cap schedule through `n=256`;
-- exact Prüfer enumeration through `n=8`.
+- exact labeled-tree enumeration via Prüfer codes through `n=8`.
 
-The centerless budget uses only the canonical MST max/median edge ratio:
+This second branch is a separate run of the improvement machinery with its
+own seeds and budget.  Keeping it separate prevents the centered candidates
+from consuming every finite search slot before a structurally different
+topology is explored.  Its budget uses only the canonical MST max/median edge
+ratio:
 
 - ratio at least 8: clustered 96-trial allocation;
 - ratio at least 2: deeper 32-trial companion neighborhoods;
@@ -211,7 +233,7 @@ Quality is the immutable-gate and strongest empirical setting.
 
 Candidates are ordered by `(L,R,parent)`. A monotone scan keeps the exact
 nondominated frontier. When it exceeds `max_trees`, deterministic selection
-retains endpoints, required lower-mode witnesses or certificate dominators,
+retains endpoints, admits marked lower-mode witnesses while capacity remains,
 then fills the largest exact area gaps.
 
 The certified selector is separate from the empirical selector and begins with

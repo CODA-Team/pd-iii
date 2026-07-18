@@ -15,6 +15,11 @@ RAW = ROOT / "results" / "raw"
 TABLES = ROOT / "results" / "tables"
 
 
+def display_mode(mode: str) -> str:
+    """Return the public name without rewriting frozen raw mode keys."""
+    return "certified" if mode == "provably-good" else mode
+
+
 def load_jsonl(name: str) -> list[dict]:
     path = RAW / name
     return [
@@ -51,7 +56,15 @@ def comparison_table() -> None:
                 "case_id": record["case_id"],
                 "n": record["n"],
                 "mode": record["mode"],
-                "relation_full_union": record["reference_relations"]["full-union"],
+                "relation_published_union": record["reference_relations"][
+                    "published-union"
+                ],
+                "relation_pdii": record["reference_relations"][
+                    "pdii-author-terminal"
+                ],
+                "relation_mspd_mss": record["reference_relations"][
+                    "mspd-mss-2023-terminal"
+                ],
                 "portfolio_size": record["portfolio_size"],
                 "wall_time_ms": f"{record['wall_time_ms']:.6f}",
                 "peak_rss_bytes": record["peak_rss_bytes"],
@@ -66,7 +79,9 @@ def comparison_table() -> None:
             "case_id",
             "n",
             "mode",
-            "relation_full_union",
+            "relation_published_union",
+            "relation_pdii",
+            "relation_mspd_mss",
             "portfolio_size",
             "wall_time_ms",
             "peak_rss_bytes",
@@ -275,17 +290,42 @@ def markdown_summary() -> None:
         counts = comparison["relation_counts"][mode]
         hv = comparison["normalized_hypervolume"][mode]
         lines.append(
-            f"| {mode} | {counts.get('dominance', 0)} | "
+            f"| {display_mode(mode)} | {counts.get('dominance', 0)} | "
             f"{counts.get('tie', 0)} | {counts.get('mixed', 0)} | "
             f"{counts.get('loss', 0)} | "
-            f"{hv['sum_of_per_case_deltas']:.12g} | "
-            f"{hv['mean_of_per_case_deltas']:.12g} |"
+            f"{hv['sum_of_per_case_deltas']:.4f} | "
+            f"{hv['mean_of_per_case_deltas']:.4f} |"
         )
     lines.extend(
         [
             "",
             "The sum and mean columns are different aggregations of the same "
             "per-case values and must not be compared without their labels.",
+            "",
+            "## Direct published-method coverage",
+            "",
+            "| Mode | Reference | Dominance | Tie | Mixed | Loss |",
+            "|---|---|---:|---:|---:|---:|",
+        ]
+    )
+    labels = {
+        "published-union": "Published union",
+        "pdii-author-terminal": "PD-II",
+        "mspd-mss-2023-terminal": "MSPD/MSS",
+    }
+    for mode in ("provably-good", "fast", "balanced", "quality"):
+        for reference, counts in comparison[
+            "relation_counts_by_reference"
+        ][mode].items():
+            lines.append(
+                f"| {display_mode(mode)} | {labels[reference]} | "
+                f"{counts.get('dominance', 0)} | "
+                f"{counts.get('tie', 0)} | "
+                f"{counts.get('mixed', 0)} | "
+                f"{counts.get('loss', 0)} |"
+            )
+    lines.extend(
+        [
             "",
             "## Held-out coverage",
             "",
@@ -294,8 +334,11 @@ def markdown_summary() -> None:
         ]
     )
     for transition, counts in heldout["transition_counts"].items():
+        displayed_transition = transition.replace(
+            "provably-good", "certified"
+        )
         lines.append(
-            f"| {transition} | {counts.get('dominance', 0)} | "
+            f"| {displayed_transition} | {counts.get('dominance', 0)} | "
             f"{counts.get('tie', 0)} | {counts.get('mixed', 0)} | "
             f"{counts.get('loss', 0)} |"
         )
@@ -312,7 +355,7 @@ def markdown_summary() -> None:
     for mode in ("provably-good", "fast", "balanced", "quality"):
         records = grouped[(mode, 2048)]
         lines.append(
-            f"| {mode} | "
+            f"| {display_mode(mode)} | "
             f"{statistics.median(r['wall_time_ms'] for r in records):.3f} | "
             f"{max(r['wall_time_ms'] for r in records):.3f} | "
             f"{statistics.median(r['portfolio_size'] for r in records):.1f} | "

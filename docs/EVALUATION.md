@@ -20,20 +20,32 @@ python3 evaluation/compare_frontiers.py \
 ```
 
 The frozen result bundle contains 28 cases and complete outputs for all four
-modes. Against the full classic + PD-II + MSPD/MSS + Environment-04 union:
+modes. The main reference is the published-method union of classic
+Star/RMST/PD/BRBC/KRY, PD-II, and terminal-export MSPD/MSS:
 
 | Mode | Dominance | Tie | Mixed | Loss | Normalized HV delta (sum) |
 |---|---:|---:|---:|---:|---:|
-| provably-good | 0 | 1 | 0 | 27 | -0.603755165435 |
-| fast | 0 | 11 | 5 | 12 | -0.0127479380084 |
-| balanced | 13 | 15 | 0 | 0 | 0.00497675163924 |
-| quality | 13 | 15 | 0 | 0 | **0.00500821072716** |
+| certified | 0 | 1 | 1 | 26 | -0.7478 |
+| fast | 12 | 6 | 9 | 1 | +0.0654 |
+| balanced | 23 | 5 | 0 | 0 | +0.0863 |
+| quality | 23 | 5 | 0 | 0 | **+0.0863** |
 
-The corresponding quality mean is `0.000178864668827`. The sum and mean are
-different aggregations of the same 28 normalized per-case values; they must
-always be labeled and must not be compared as if they were the same score.
-The exact corner and normalization metadata for every case are stored in
+The two stronger empirical modes have the same direct relation counts:
+
+| Reference | Dominance | Tie | Mixed | Loss |
+|---|---:|---:|---:|---:|
+| PD-II | 25 | 3 | 0 | 0 |
+| terminal-export MSPD/MSS | 23 | 5 | 0 | 0 |
+
+The displayed hypervolume values are rounded sums of 28 normalized per-case
+deltas. Exact values, reference corners, and normalization metadata are stored
+in `results/raw/comparison_28_summary.json` and
 `results/raw/hypervolume_metadata.json`.
+
+Environment-04 is an in-project predecessor, not a published baseline. Its
+separate comparison is retained only in
+`results/raw/internal_predecessor_comparison_28.jsonl` and
+`results/raw/internal_predecessor_comparison_28_summary.json`.
 
 ## Held-out ordering
 
@@ -55,7 +67,7 @@ Every one of the 360 scaling invocations completed: 30 instances × four modes
 
 | Mode | Invocation median | Invocation max | Median trees | Peak RSS |
 |---|---:|---:|---:|---:|
-| provably-good | 27.141 ms | 32.516 ms | 5 | 2.484 MiB |
+| certified | 27.141 ms | 32.516 ms | 5 | 2.484 MiB |
 | fast | 140.822 ms | 182.834 ms | 8 | 3.656 MiB |
 | balanced | 142.153 ms | 220.393 ms | 8 | 3.750 MiB |
 | quality | 182.072 ms | 302.258 ms | 8 | 4.047 MiB |
@@ -71,12 +83,14 @@ cases. The regular portfolio contained the original factor-two certificate in
 66 cases and a Pareto dominator in 12. Each record includes
 `M, Delta, H, L, R, L/M, R/Delta`, and `c_I`.
 
-The exact-small bundle enumerates every labeled tree via Prüfer sequences on
-three six-terminal cases and one eight-terminal cutoff case. Quality mode
-matches every exact oracle frontier.
+The exact-small bundle enumerates every labeled tree on three six-terminal
+cases and one eight-terminal cutoff case.  It uses the one-to-one Prüfer
+encoding: each labeled tree corresponds to a sequence of `n-2` terminal
+indices, so enumerating all `n^(n-2)` sequences enumerates all trees.  Quality
+mode matches every exact oracle frontier.
 
 ## Runtime claim boundary
 
-The frozen recent-baseline union contains no comparable same-machine timing
+The frozen published-method union contains no comparable same-machine timing
 metadata. The repository therefore reports candidate timings only and makes
 no PD-II/MSPD runtime-ratio claim.

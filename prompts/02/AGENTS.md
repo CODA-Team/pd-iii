@@ -1,4 +1,4 @@
-# Mandatory experiment boundary
+# Experiment boundary
 
 Read `PROMPT.md` before research and obey its full boundary contract.
 

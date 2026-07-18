@@ -204,7 +204,7 @@ def parse_pdii(path: Path, instances: list[dict], alpha: float) -> dict[str, lis
                 parent,
                 alpha1=alpha,
                 alpha2=alpha,
-                flipping_distance=1,
+                flipping_distance=2,
             )
         )
     return result
@@ -229,6 +229,8 @@ def pdii_records(
                     "1",
                     "-a2",
                     f"{alpha:.2f}",
+                    "-d",
+                    "2",
                     "-hv",
                     "0",
                     "-v",
@@ -403,9 +405,19 @@ def main() -> int:
             flush=True,
         )
 
+    components = []
+    if args.classic:
+        components.append("published classic terminal constructions")
+    if not args.skip_pdii:
+        components.append("official PD-II terminal output")
+    if not args.skip_mss:
+        components.append("official 2023 MSPD/MSS terminal output")
+    if args.incumbent:
+        components.append("internal Environment-04 predecessor")
+
     output = {
         "version": 2,
-        "description": "classic + author PD-II + author MSPD/MSS terminal + env04 incumbent",
+        "description": " + ".join(components),
         "cases": cases,
     }
     args.output.parent.mkdir(parents=True, exist_ok=True)

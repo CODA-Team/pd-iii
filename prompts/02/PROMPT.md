@@ -1,4 +1,4 @@
-# V2 closed-world research task: persist until a polynomial-time RCRST result
+# Closed-world research task: persist until a polynomial-time RCRST result
 
 ## 0. Non-negotiable boundary contract
 

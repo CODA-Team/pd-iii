@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Compare a candidate with the frozen classic + recent + Env-04 union."""
+"""Compare a candidate with the frozen union of published routing methods."""
 
 import argparse
 import json
@@ -191,7 +191,7 @@ def main():
     args = parse_args()
     try:
         instances = load_instances(args.dataset.resolve())
-        private = json.loads(BASELINES.read_text(encoding="utf-8"))
+        reference_portfolios = json.loads(BASELINES.read_text(encoding="utf-8"))
         command = command_for(args.solver, args.mode)
         solver_dir = args.solver.resolve().parent
         if args.cases:
@@ -213,12 +213,12 @@ def main():
     for instance in instances:
         case_id = instance["id"]
         try:
-            records = private["cases"][case_id]
+            records = reference_portfolios["cases"][case_id]
             baseline_metrics = []
             for record in records:
                 measured = measure(instance["terminals"], record["parent"])
                 if measured != (record["L"], record["R"]):
-                    raise EvalError("private baseline metric mismatch")
+                    raise EvalError("published baseline metric mismatch")
                 baseline_metrics.append(measured)
             baseline_frontier = frontier(baseline_metrics)
             trees, elapsed = run_solver(command, solver_dir, instance, args.timeout)
@@ -254,9 +254,9 @@ def main():
         f"solver_ms={total_ms:.3f}"
     )
     print(
-        "BEATS_RECENT_BASELINE_UNION"
+        "BEATS_PUBLISHED_BASELINE_UNION"
         if passed
-        else "DOES_NOT_YET_BEAT_RECENT_BASELINE_UNION"
+        else "DOES_NOT_YET_BEAT_PUBLISHED_BASELINE_UNION"
     )
     return 0 if passed else 1
 

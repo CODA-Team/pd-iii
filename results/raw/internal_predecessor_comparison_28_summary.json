@@ -1,0 +1,42 @@
+{
+  "cases": 28,
+  "dataset": "benchmarks/quality_instances.jsonl",
+  "normalized_hypervolume": {
+    "balanced": {
+      "mean_of_per_case_deltas": 0.0001777411299727589,
+      "sum_of_per_case_deltas": 0.00497675163923725
+    },
+    "fast": {
+      "mean_of_per_case_deltas": -0.0004552835002985624,
+      "sum_of_per_case_deltas": -0.012747938008359747
+    },
+    "provably-good": {
+      "mean_of_per_case_deltas": -0.021562684479813053,
+      "sum_of_per_case_deltas": -0.6037551654347655
+    },
+    "quality": {
+      "mean_of_per_case_deltas": 0.00017886466882705674,
+      "sum_of_per_case_deltas": 0.005008210727157588
+    }
+  },
+  "relation_counts": {
+    "balanced": {
+      "dominance": 13,
+      "tie": 15
+    },
+    "fast": {
+      "loss": 12,
+      "mixed": 5,
+      "tie": 11
+    },
+    "provably-good": {
+      "loss": 27,
+      "tie": 1
+    },
+    "quality": {
+      "dominance": 13,
+      "tie": 15
+    }
+  },
+  "repeats": 1
+}

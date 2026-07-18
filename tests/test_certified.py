@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Independent certificate and boundary tests for provably-good mode."""
+"""Independent certificate and boundary tests for certified mode."""
 
 import json
 import os
@@ -126,7 +126,7 @@ def invoke(points, max_trees=64):
         separators=(",", ":"),
     ) + "\n"
     return subprocess.run(
-        [str(SOLVER), "--mode", "provably-good"],
+        [str(SOLVER), "--mode", "certified"],
         input=payload,
         text=True,
         capture_output=True,
@@ -134,7 +134,7 @@ def invoke(points, max_trees=64):
     )
 
 
-class ProvablyGoodTests(unittest.TestCase):
+class CertifiedModeTests(unittest.TestCase):
     def check_certificate(self, points, limit):
         completed = invoke(points, limit)
         self.assertEqual(completed.returncode, 0, completed.stderr)
@@ -216,9 +216,37 @@ class ProvablyGoodTests(unittest.TestCase):
         self.assertNotEqual(completed.returncode, 0)
         self.assertEqual(completed.stdout, "")
         self.assertIn(
-            "provably-good requires signed-64-bit coordinates",
+            "certified mode requires signed-64-bit coordinates",
             completed.stderr,
         )
+
+    def test_legacy_mode_alias_is_identical(self):
+        points = [[0, 0], [4, 2], [-3, 5], [7, -1]]
+        payload = json.dumps(
+            {
+                "id": "legacy-alias-test",
+                "terminals": points,
+                "max_trees": 64,
+            },
+            separators=(",", ":"),
+        ) + "\n"
+        certified = subprocess.run(
+            [str(SOLVER), "--mode", "certified"],
+            input=payload,
+            text=True,
+            capture_output=True,
+            timeout=30,
+        )
+        legacy = subprocess.run(
+            [str(SOLVER), "--mode", "provably-good"],
+            input=payload,
+            text=True,
+            capture_output=True,
+            timeout=30,
+        )
+        self.assertEqual(certified.returncode, 0, certified.stderr)
+        self.assertEqual(legacy.returncode, 0, legacy.stderr)
+        self.assertEqual(certified.stdout, legacy.stdout)
 
 
 if __name__ == "__main__":

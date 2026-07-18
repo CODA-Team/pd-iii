@@ -28,12 +28,14 @@
   changes documented in `BASELINES.md`.
 - The author pipeline calls HVW/DAS after the multi-source PD spanning-tree
   phase.  The primary RCRST baseline must export the terminal tree immediately
-  before that call.  This will be a disclosed patch, not a reimplementation.
+  before that call.  The local source contains this disclosed adaptation; it
+  is not a reimplementation.
 
 ## Existing classic union
 
-The project contains a separately pinned SALT snapshot at project path
-`third_party/salt/`, revision
-`99f35e51c773c83877ed66d61c845bea24b19b3d`.  It supplies the classic
-terminal-only RMST, PD, BRBC, and KRY comparison.  SALT/FLUTE output with
-Steiner vertices remains outside the primary RCRST table.
+The classic terminal-only Star, RMST, PD, BRBC, and KRY parent arrays were
+generated from a separately pinned SALT snapshot (revision
+`99f35e51c773c83877ed66d61c845bea24b19b3d`) outside this release and were
+independently remeasured before inclusion in the frozen union.  The SALT
+source itself is not distributed here.  SALT/FLUTE output with Steiner
+vertices remains outside the primary RCRST table.

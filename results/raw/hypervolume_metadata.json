@@ -12,194 +12,194 @@
     "cluster2_n12_s0": {
       "case_id": "cluster2_n12_s0",
       "corner": {
-        "L": 2238,
+        "L": 2264,
         "R": 1777
       },
       "corner_formula": "max(reference axis) + max(1, floor(max/20))",
       "modes": {
         "balanced": {
-          "hypervolume": 18304,
-          "normalized_delta": 0.0,
-          "relation": "tie"
+          "hypervolume": 22464,
+          "normalized_delta": 0.0004722693386837307,
+          "relation": "dominance"
         },
         "fast": {
-          "hypervolume": 18304,
-          "normalized_delta": 0.0,
-          "relation": "tie"
+          "hypervolume": 22464,
+          "normalized_delta": 0.0004722693386837307,
+          "relation": "dominance"
         },
         "provably-good": {
-          "hypervolume": 10248,
-          "normalized_delta": -0.0020256851648735733,
+          "hypervolume": 12432,
+          "normalized_delta": -0.002021312769566367,
           "relation": "loss"
         },
         "quality": {
-          "hypervolume": 18304,
-          "normalized_delta": 0.0,
-          "relation": "tie"
+          "hypervolume": 22464,
+          "normalized_delta": 0.0004722693386837307,
+          "relation": "dominance"
         }
       },
-      "normalization_denominator": 3976926,
-      "reference_hypervolume": 18304
+      "normalization_denominator": 4023128,
+      "reference_hypervolume": 20564
     },
     "cluster2_n12_s1": {
       "case_id": "cluster2_n12_s1",
       "corner": {
-        "L": 2304,
+        "L": 2342,
         "R": 1812
       },
       "corner_formula": "max(reference axis) + max(1, floor(max/20))",
       "modes": {
         "balanced": {
-          "hypervolume": 32342,
-          "normalized_delta": 0.0,
-          "relation": "tie"
+          "hypervolume": 39106,
+          "normalized_delta": 0.00035629252181584766,
+          "relation": "dominance"
         },
         "fast": {
-          "hypervolume": 31752,
-          "normalized_delta": -0.0001413225104243316,
-          "relation": "loss"
+          "hypervolume": 38516,
+          "normalized_delta": 0.00021726303248294413,
+          "relation": "mixed"
         },
         "provably-good": {
-          "hypervolume": 17974,
-          "normalized_delta": -0.0034415624233505027,
+          "hypervolume": 21242,
+          "normalized_delta": -0.00385323764334176,
           "relation": "loss"
         },
         "quality": {
-          "hypervolume": 32342,
-          "normalized_delta": 0.0,
-          "relation": "tie"
+          "hypervolume": 39106,
+          "normalized_delta": 0.00035629252181584766,
+          "relation": "dominance"
         }
       },
-      "normalization_denominator": 4174848,
-      "reference_hypervolume": 32342
+      "normalization_denominator": 4243704,
+      "reference_hypervolume": 37594
     },
     "cluster2_n20_s0": {
       "case_id": "cluster2_n20_s0",
       "corner": {
-        "L": 2455,
+        "L": 2622,
         "R": 1710
       },
       "corner_formula": "max(reference axis) + max(1, floor(max/20))",
       "modes": {
         "balanced": {
-          "hypervolume": 18458,
-          "normalized_delta": 0.0,
-          "relation": "tie"
+          "hypervolume": 35993,
+          "normalized_delta": 0.00016682948153500966,
+          "relation": "dominance"
         },
         "fast": {
-          "hypervolume": 18458,
-          "normalized_delta": 0.0,
-          "relation": "tie"
+          "hypervolume": 35993,
+          "normalized_delta": 0.00016682948153500966,
+          "relation": "dominance"
         },
         "provably-good": {
-          "hypervolume": 14742,
-          "normalized_delta": -0.0008851728778837794,
+          "hypervolume": 28269,
+          "normalized_delta": -0.001555885645973566,
           "relation": "loss"
         },
         "quality": {
-          "hypervolume": 18458,
-          "normalized_delta": 0.0,
-          "relation": "tie"
+          "hypervolume": 35993,
+          "normalized_delta": 0.00016682948153500966,
+          "relation": "dominance"
         }
       },
-      "normalization_denominator": 4198050,
-      "reference_hypervolume": 18458
+      "normalization_denominator": 4483620,
+      "reference_hypervolume": 35245
     },
     "cluster2_n20_s1": {
       "case_id": "cluster2_n20_s1",
       "corner": {
-        "L": 2478,
+        "L": 2489,
         "R": 1975
       },
       "corner_formula": "max(reference axis) + max(1, floor(max/20))",
       "modes": {
         "balanced": {
-          "hypervolume": 37932,
-          "normalized_delta": 5.312573431002952e-06,
+          "hypervolume": 40583,
+          "normalized_delta": 0.00017006474055464296,
           "relation": "dominance"
         },
         "fast": {
-          "hypervolume": 37788,
-          "normalized_delta": -2.4110910186859555e-05,
-          "relation": "loss"
+          "hypervolume": 40439,
+          "normalized_delta": 0.00014077129242082885,
+          "relation": "dominance"
         },
         "provably-good": {
-          "hypervolume": 30842,
-          "normalized_delta": -0.001443385335254033,
+          "hypervolume": 33218,
+          "normalized_delta": -0.0013281730754560572,
           "relation": "loss"
         },
         "quality": {
-          "hypervolume": 37932,
-          "normalized_delta": 5.312573431002952e-06,
+          "hypervolume": 40583,
+          "normalized_delta": 0.00017006474055464296,
           "relation": "dominance"
         }
       },
-      "normalization_denominator": 4894050,
-      "reference_hypervolume": 37906
+      "normalization_denominator": 4915775,
+      "reference_hypervolume": 39747
     },
     "cluster2_n30_s0": {
       "case_id": "cluster2_n30_s0",
       "corner": {
-        "L": 2717,
+        "L": 2953,
         "R": 2127
       },
       "corner_formula": "max(reference axis) + max(1, floor(max/20))",
       "modes": {
         "balanced": {
-          "hypervolume": 76679,
-          "normalized_delta": 7.406050016101237e-05,
+          "hypervolume": 156683,
+          "normalized_delta": 0.0008046449699101947,
           "relation": "dominance"
         },
         "fast": {
-          "hypervolume": 75243,
-          "normalized_delta": -0.00017442286019229083,
-          "relation": "loss"
+          "hypervolume": 155247,
+          "normalized_delta": 0.0005760200833270844,
+          "relation": "mixed"
         },
         "provably-good": {
-          "hypervolume": 48605,
-          "normalized_delta": -0.00478382380245642,
+          "hypervolume": 108785,
+          "normalized_delta": -0.00682117314816628,
           "relation": "loss"
         },
         "quality": {
-          "hypervolume": 76679,
-          "normalized_delta": 7.406050016101237e-05,
+          "hypervolume": 156683,
+          "normalized_delta": 0.0008046449699101947,
           "relation": "dominance"
         }
       },
-      "normalization_denominator": 5779059,
-      "reference_hypervolume": 76251
+      "normalization_denominator": 6281031,
+      "reference_hypervolume": 151629
     },
     "cluster2_n30_s1": {
       "case_id": "cluster2_n30_s1",
       "corner": {
-        "L": 2808,
+        "L": 4848,
         "R": 1924
       },
       "corner_formula": "max(reference axis) + max(1, floor(max/20))",
       "modes": {
         "balanced": {
-          "hypervolume": 81863,
-          "normalized_delta": 0.00011494482648328802,
+          "hypervolume": 640823,
+          "normalized_delta": 0.01278942213348154,
           "relation": "dominance"
         },
         "fast": {
-          "hypervolume": 71431,
-          "normalized_delta": -0.0018159801813647967,
+          "hypervolume": 569850,
+          "normalized_delta": 0.0051804589242708055,
           "relation": "mixed"
         },
         "provably-good": {
-          "hypervolume": 30291,
-          "normalized_delta": -0.00943084356545895,
+          "hypervolume": 220011,
+          "normalized_delta": -0.03232552335275107,
           "relation": "loss"
         },
         "quality": {
-          "hypervolume": 81878,
-          "normalized_delta": 0.00011772127156742541,
+          "hypervolume": 640838,
+          "normalized_delta": 0.012791030272465916,
           "relation": "dominance"
         }
       },
-      "normalization_denominator": 5402592,
-      "reference_hypervolume": 81242
+      "normalization_denominator": 9327552,
+      "reference_hypervolume": 521529
     },
     "grid_4x4": {
       "case_id": "grid_4x4",
@@ -268,98 +268,98 @@
     "near_line_n12_s0": {
       "case_id": "near_line_n12_s0",
       "corner": {
-        "L": 768,
+        "L": 826,
         "R": 350
       },
       "corner_formula": "max(reference axis) + max(1, floor(max/20))",
       "modes": {
         "balanced": {
-          "hypervolume": 5266,
-          "normalized_delta": 0.0,
-          "relation": "tie"
+          "hypervolume": 7586,
+          "normalized_delta": 0.0005534417156693186,
+          "relation": "dominance"
         },
         "fast": {
-          "hypervolume": 5266,
-          "normalized_delta": 0.0,
-          "relation": "tie"
+          "hypervolume": 7586,
+          "normalized_delta": 0.0005534417156693186,
+          "relation": "dominance"
         },
         "provably-good": {
-          "hypervolume": 2784,
-          "normalized_delta": -0.009233630952380953,
+          "hypervolume": 3922,
+          "normalized_delta": -0.012120373573158077,
           "relation": "loss"
         },
         "quality": {
-          "hypervolume": 5266,
-          "normalized_delta": 0.0,
-          "relation": "tie"
+          "hypervolume": 7586,
+          "normalized_delta": 0.0005534417156693186,
+          "relation": "dominance"
         }
       },
-      "normalization_denominator": 268800,
-      "reference_hypervolume": 5266
+      "normalization_denominator": 289100,
+      "reference_hypervolume": 7426
     },
     "near_line_n20_s1": {
       "case_id": "near_line_n20_s1",
       "corner": {
-        "L": 1505,
+        "L": 1871,
         "R": 572
       },
       "corner_formula": "max(reference axis) + max(1, floor(max/20))",
       "modes": {
         "balanced": {
-          "hypervolume": 24827,
-          "normalized_delta": 0.0003624282694050136,
+          "hypervolume": 50081,
+          "normalized_delta": 0.007880681584583242,
           "relation": "dominance"
         },
         "fast": {
-          "hypervolume": 22971,
-          "normalized_delta": -0.001793555281927375,
-          "relation": "loss"
+          "hypervolume": 48225,
+          "normalized_delta": 0.006146445750935329,
+          "relation": "dominance"
         },
         "provably-good": {
-          "hypervolume": 11989,
-          "normalized_delta": -0.014550565713356412,
+          "hypervolume": 26995,
+          "normalized_delta": -0.013690745385026518,
           "relation": "loss"
         },
         "quality": {
-          "hypervolume": 24827,
-          "normalized_delta": 0.0003624282694050136,
+          "hypervolume": 50081,
+          "normalized_delta": 0.007880681584583242,
           "relation": "dominance"
         }
       },
-      "normalization_denominator": 860860,
-      "reference_hypervolume": 24515
+      "normalization_denominator": 1070212,
+      "reference_hypervolume": 41647
     },
     "salt_toy1_11": {
       "case_id": "salt_toy1_11",
       "corner": {
-        "L": 273,
+        "L": 287,
         "R": 191
       },
       "corner_formula": "max(reference axis) + max(1, floor(max/20))",
       "modes": {
         "balanced": {
-          "hypervolume": 1478,
-          "normalized_delta": 0.00019178029649233837,
+          "hypervolume": 2332,
+          "normalized_delta": 0.005582209898389186,
           "relation": "dominance"
         },
         "fast": {
-          "hypervolume": 1394,
-          "normalized_delta": -0.001419174194043304,
-          "relation": "loss"
+          "hypervolume": 2248,
+          "normalized_delta": 0.004049838553733331,
+          "relation": "dominance"
         },
         "provably-good": {
-          "hypervolume": 402,
-          "normalized_delta": -0.020443779606083273,
+          "hypervolume": 612,
+          "normalized_delta": -0.025794917635040226,
           "relation": "loss"
         },
         "quality": {
-          "hypervolume": 1478,
-          "normalized_delta": 0.00019178029649233837,
+          "hypervolume": 2332,
+          "normalized_delta": 0.005582209898389186,
           "relation": "dominance"
         }
       },
-      "normalization_denominator": 52143,
-      "reference_hypervolume": 1468
+      "normalization_denominator": 54817,
+      "reference_hypervolume": 2026
     },
     "smoke8": {
       "case_id": "smoke8",
@@ -371,27 +371,27 @@
       "modes": {
         "balanced": {
           "hypervolume": 95,
-          "normalized_delta": 0.0,
-          "relation": "tie"
+          "normalized_delta": 0.0029078665442301807,
+          "relation": "dominance"
         },
         "fast": {
           "hypervolume": 95,
-          "normalized_delta": 0.0,
-          "relation": "tie"
+          "normalized_delta": 0.0029078665442301807,
+          "relation": "dominance"
         },
         "provably-good": {
           "hypervolume": 24,
-          "normalized_delta": -0.010866238138965412,
+          "normalized_delta": -0.00795837159473523,
           "relation": "loss"
         },
         "quality": {
           "hypervolume": 95,
-          "normalized_delta": 0.0,
-          "relation": "tie"
+          "normalized_delta": 0.0029078665442301807,
+          "relation": "dominance"
         }
       },
       "normalization_denominator": 6534,
-      "reference_hypervolume": 95
+      "reference_hypervolume": 76
     },
     "superblue1_FE_OFN104004_n18958": {
       "case_id": "superblue1_FE_OFN104004_n18958",
@@ -460,98 +460,98 @@
     "superblue1_n432387": {
       "case_id": "superblue1_n432387",
       "corner": {
-        "L": 972373,
+        "L": 1342918,
         "R": 517571
       },
       "corner_formula": "max(reference axis) + max(1, floor(max/20))",
       "modes": {
         "balanced": {
-          "hypervolume": 8385030738,
-          "normalized_delta": 8.036001346708188e-05,
+          "hypervolume": 42458866758,
+          "normalized_delta": 0.0007155061183418854,
           "relation": "dominance"
         },
         "fast": {
-          "hypervolume": 8302076038,
-          "normalized_delta": -8.447071251007204e-05,
-          "relation": "loss"
+          "hypervolume": 42375912058,
+          "normalized_delta": 0.0005961563534935603,
+          "relation": "mixed"
         },
         "provably-good": {
-          "hypervolume": 2368431308,
-          "normalized_delta": -0.011874603984481563,
+          "hypervolume": 14260349728,
+          "normalized_delta": -0.03985466503051396,
           "relation": "loss"
         },
         "quality": {
-          "hypervolume": 8385030738,
-          "normalized_delta": 8.036001346708188e-05,
+          "hypervolume": 42458866758,
+          "normalized_delta": 0.0007155061183418854,
           "relation": "dominance"
         }
       },
-      "normalization_denominator": 503272065983,
-      "reference_hypervolume": 8344587788
+      "normalization_denominator": 695055412178,
+      "reference_hypervolume": 41961550358
     },
     "superblue1_n685642": {
       "case_id": "superblue1_n685642",
       "corner": {
-        "L": 150753,
+        "L": 156429,
         "R": 62963
       },
       "corner_formula": "max(reference axis) + max(1, floor(max/20))",
       "modes": {
         "balanced": {
-          "hypervolume": 467145784,
-          "normalized_delta": 0.0,
-          "relation": "tie"
+          "hypervolume": 600066352,
+          "normalized_delta": 0.004013802435929019,
+          "relation": "dominance"
         },
         "fast": {
-          "hypervolume": 467145784,
-          "normalized_delta": 0.0,
-          "relation": "tie"
+          "hypervolume": 600066352,
+          "normalized_delta": 0.004013802435929019,
+          "relation": "dominance"
         },
         "provably-good": {
-          "hypervolume": 319615524,
-          "normalized_delta": -0.015542816929108891,
-          "relation": "loss"
+          "hypervolume": 393250272,
+          "normalized_delta": -0.016984375934321855,
+          "relation": "mixed"
         },
         "quality": {
-          "hypervolume": 467145784,
-          "normalized_delta": 0.0,
-          "relation": "tie"
+          "hypervolume": 600066352,
+          "normalized_delta": 0.004013802435929019,
+          "relation": "dominance"
         }
       },
-      "normalization_denominator": 9491861139,
-      "reference_hypervolume": 467145784
+      "normalization_denominator": 9849239127,
+      "reference_hypervolume": 560533452
     },
     "uniform_n12_s0": {
       "case_id": "uniform_n12_s0",
       "corner": {
-        "L": 3003,
+        "L": 3209,
         "R": 2027
       },
       "corner_formula": "max(reference axis) + max(1, floor(max/20))",
       "modes": {
         "balanced": {
-          "hypervolume": 471838,
-          "normalized_delta": 0.0,
-          "relation": "tie"
+          "hypervolume": 701322,
+          "normalized_delta": 0.0016960192896059015,
+          "relation": "dominance"
         },
         "fast": {
-          "hypervolume": 471532,
-          "normalized_delta": -5.027040054173749e-05,
-          "relation": "loss"
+          "hypervolume": 701016,
+          "normalized_delta": 0.0016489759699340916,
+          "relation": "mixed"
         },
         "provably-good": {
-          "hypervolume": 43872,
-          "normalized_delta": -0.07030726221648767,
+          "hypervolume": 144336,
+          "normalized_delta": -0.08393296911144854,
           "relation": "loss"
         },
         "quality": {
-          "hypervolume": 471838,
-          "normalized_delta": 0.0,
-          "relation": "tie"
+          "hypervolume": 701322,
+          "normalized_delta": 0.0016960192896059015,
+          "relation": "dominance"
         }
       },
-      "normalization_denominator": 6087081,
-      "reference_hypervolume": 471838
+      "normalization_denominator": 6504643,
+      "reference_hypervolume": 690290
     },
     "uniform_n12_s1": {
       "case_id": "uniform_n12_s1",
@@ -563,251 +563,251 @@
       "modes": {
         "balanced": {
           "hypervolume": 100199,
-          "normalized_delta": 0.0,
-          "relation": "tie"
+          "normalized_delta": 0.00010900031142946123,
+          "relation": "dominance"
         },
         "fast": {
           "hypervolume": 99443,
-          "normalized_delta": -0.00010900031142946123,
-          "relation": "loss"
+          "normalized_delta": 0.0,
+          "relation": "tie"
         },
         "provably-good": {
           "hypervolume": 26775,
-          "normalized_delta": -0.010586294796821112,
+          "normalized_delta": -0.010477294485391652,
           "relation": "loss"
         },
         "quality": {
           "hypervolume": 100199,
-          "normalized_delta": 0.0,
-          "relation": "tie"
+          "normalized_delta": 0.00010900031142946123,
+          "relation": "dominance"
         }
       },
       "normalization_denominator": 6935760,
-      "reference_hypervolume": 100199
+      "reference_hypervolume": 99443
     },
     "uniform_n12_s2": {
       "case_id": "uniform_n12_s2",
       "corner": {
-        "L": 3147,
+        "L": 3397,
         "R": 1374
       },
       "corner_formula": "max(reference axis) + max(1, floor(max/20))",
       "modes": {
         "balanced": {
-          "hypervolume": 48508,
-          "normalized_delta": 0.0,
-          "relation": "tie"
+          "hypervolume": 92258,
+          "normalized_delta": 0.0011218049661937345,
+          "relation": "dominance"
         },
         "fast": {
-          "hypervolume": 48508,
-          "normalized_delta": 0.0,
-          "relation": "tie"
+          "hypervolume": 92258,
+          "normalized_delta": 0.0011218049661937345,
+          "relation": "dominance"
         },
         "provably-good": {
-          "hypervolume": 20150,
-          "normalized_delta": -0.006558312738871475,
+          "hypervolume": 36400,
+          "normalized_delta": -0.010845685828620938,
           "relation": "loss"
         },
         "quality": {
-          "hypervolume": 48508,
-          "normalized_delta": 0.0,
-          "relation": "tie"
+          "hypervolume": 92258,
+          "normalized_delta": 0.0011218049661937345,
+          "relation": "dominance"
         }
       },
-      "normalization_denominator": 4323978,
-      "reference_hypervolume": 48508
+      "normalization_denominator": 4667478,
+      "reference_hypervolume": 87022
     },
     "uniform_n20_s0": {
       "case_id": "uniform_n20_s0",
       "corner": {
-        "L": 5429,
+        "L": 7588,
         "R": 2027
       },
       "corner_formula": "max(reference axis) + max(1, floor(max/20))",
       "modes": {
         "balanced": {
-          "hypervolume": 1134080,
-          "normalized_delta": 0.0005596759095733115,
+          "hypervolume": 2733899,
+          "normalized_delta": 0.01295979500777459,
           "relation": "dominance"
         },
         "fast": {
-          "hypervolume": 1116496,
-          "normalized_delta": -0.0010382038101761784,
+          "hypervolume": 2716315,
+          "normalized_delta": 0.011816557132376596,
           "relation": "mixed"
         },
         "provably-good": {
-          "hypervolume": 482170,
-          "normalized_delta": -0.0586801880634641,
+          "hypervolume": 1221348,
+          "normalized_delta": -0.08537992244394922,
           "relation": "loss"
         },
         "quality": {
-          "hypervolume": 1134080,
-          "normalized_delta": 0.0005596759095733115,
+          "hypervolume": 2733899,
+          "normalized_delta": 0.01295979500777459,
           "relation": "dominance"
         }
       },
-      "normalization_denominator": 11004583,
-      "reference_hypervolume": 1127921
+      "normalization_denominator": 15380876,
+      "reference_hypervolume": 2534566
     },
     "uniform_n20_s1": {
       "case_id": "uniform_n20_s1",
       "corner": {
-        "L": 5071,
+        "L": 6540,
         "R": 2470
       },
       "corner_formula": "max(reference axis) + max(1, floor(max/20))",
       "modes": {
         "balanced": {
-          "hypervolume": 1712664,
-          "normalized_delta": 0.0002711297151301718,
+          "hypervolume": 3396138,
+          "normalized_delta": 0.003192685312434226,
           "relation": "dominance"
         },
         "fast": {
-          "hypervolume": 1705837,
-          "normalized_delta": -0.0002739240437607831,
-          "relation": "mixed"
+          "hypervolume": 3389311,
+          "normalized_delta": 0.002770060295410368,
+          "relation": "dominance"
         },
         "provably-good": {
-          "hypervolume": 242873,
-          "normalized_delta": -0.11707398663672211,
+          "hypervolume": 1521296,
+          "normalized_delta": -0.11286929391226833,
           "relation": "loss"
         },
         "quality": {
-          "hypervolume": 1712664,
-          "normalized_delta": 0.0002711297151301718,
+          "hypervolume": 3396138,
+          "normalized_delta": 0.003192685312434226,
           "relation": "dominance"
         }
       },
-      "normalization_denominator": 12525370,
-      "reference_hypervolume": 1709268
+      "normalization_denominator": 16153800,
+      "reference_hypervolume": 3344564
     },
     "uniform_n20_s2": {
       "case_id": "uniform_n20_s2",
       "corner": {
-        "L": 4264,
+        "L": 4463,
         "R": 1346
       },
       "corner_formula": "max(reference axis) + max(1, floor(max/20))",
       "modes": {
         "balanced": {
-          "hypervolume": 226563,
-          "normalized_delta": 0.0005094658901783897,
+          "hypervolume": 321685,
+          "normalized_delta": 0.007436578584558058,
           "relation": "dominance"
         },
         "fast": {
-          "hypervolume": 222677,
-          "normalized_delta": -0.00016761497481245242,
-          "relation": "loss"
+          "hypervolume": 317799,
+          "normalized_delta": 0.00678968797099746,
+          "relation": "mixed"
         },
         "provably-good": {
-          "hypervolume": 45604,
-          "normalized_delta": -0.031020095676439676,
+          "hypervolume": 70280,
+          "normalized_delta": -0.03441404794714607,
           "relation": "loss"
         },
         "quality": {
-          "hypervolume": 226563,
-          "normalized_delta": 0.0005094658901783897,
+          "hypervolume": 321685,
+          "normalized_delta": 0.007436578584558058,
           "relation": "dominance"
         }
       },
-      "normalization_denominator": 5739344,
-      "reference_hypervolume": 223639
+      "normalization_denominator": 6007198,
+      "reference_hypervolume": 277012
     },
     "uniform_n30_s0": {
       "case_id": "uniform_n30_s0",
       "corner": {
-        "L": 5057,
+        "L": 7994,
         "R": 2156
       },
       "corner_formula": "max(reference axis) + max(1, floor(max/20))",
       "modes": {
         "balanced": {
-          "hypervolume": 418359,
-          "normalized_delta": 0.0013428547214812364,
+          "hypervolume": 2133567,
+          "normalized_delta": 0.010247075380747064,
           "relation": "dominance"
         },
         "fast": {
-          "hypervolume": 391362,
-          "normalized_delta": -0.001133277299270689,
+          "hypervolume": 2106564,
+          "normalized_delta": 0.008680327499799247,
           "relation": "mixed"
         },
         "provably-good": {
-          "hypervolume": 147302,
-          "normalized_delta": -0.023518163804612573,
+          "hypervolume": 1206980,
+          "normalized_delta": -0.04351466289884389,
           "relation": "loss"
         },
         "quality": {
-          "hypervolume": 418624,
-          "normalized_delta": 0.0013671601993305996,
+          "hypervolume": 2133832,
+          "normalized_delta": 0.010262451012656524,
           "relation": "dominance"
         }
       },
-      "normalization_denominator": 10902892,
-      "reference_hypervolume": 403718
+      "normalization_denominator": 17235064,
+      "reference_hypervolume": 1956958
     },
     "uniform_n30_s1": {
       "case_id": "uniform_n30_s1",
       "corner": {
-        "L": 5374,
+        "L": 5523,
         "R": 1492
       },
       "corner_formula": "max(reference axis) + max(1, floor(max/20))",
       "modes": {
         "balanced": {
-          "hypervolume": 90424,
-          "normalized_delta": 7.333492308812863e-05,
+          "hypervolume": 122310,
+          "normalized_delta": 0.002029776527987519,
           "relation": "dominance"
         },
         "fast": {
-          "hypervolume": 87838,
-          "normalized_delta": -0.0002491890753912942,
-          "relation": "loss"
+          "hypervolume": 119724,
+          "normalized_delta": 0.0017159536114877147,
+          "relation": "dominance"
         },
         "provably-good": {
-          "hypervolume": 31737,
-          "normalized_delta": -0.00724606410968909,
+          "hypervolume": 42316,
+          "normalized_delta": -0.00767786089756752,
           "relation": "loss"
         },
         "quality": {
-          "hypervolume": 90424,
-          "normalized_delta": 7.333492308812863e-05,
+          "hypervolume": 122310,
+          "normalized_delta": 0.002029776527987519,
           "relation": "dominance"
         }
       },
-      "normalization_denominator": 8018008,
-      "reference_hypervolume": 89836
+      "normalization_denominator": 8240316,
+      "reference_hypervolume": 105584
     },
     "uniform_n30_s2": {
       "case_id": "uniform_n30_s2",
       "corner": {
-        "L": 6099,
+        "L": 6823,
         "R": 3596
       },
       "corner_formula": "max(reference axis) + max(1, floor(max/20))",
       "modes": {
         "balanced": {
-          "hypervolume": 2037547,
-          "normalized_delta": 0.0012227336817921426,
+          "hypervolume": 3667271,
+          "normalized_delta": 0.004089949961500695,
           "relation": "dominance"
         },
         "fast": {
-          "hypervolume": 1939545,
-          "normalized_delta": -0.0032457134332092956,
+          "hypervolume": 3569269,
+          "normalized_delta": 9.565728168334644e-05,
           "relation": "mixed"
         },
         "provably-good": {
-          "hypervolume": 307816,
-          "normalized_delta": -0.07764516183746821,
+          "hypervolume": 1000816,
+          "normalized_delta": -0.10458744118931632,
           "relation": "loss"
         },
         "quality": {
-          "hypervolume": 2037643,
-          "normalized_delta": 0.0012271108467789811,
+          "hypervolume": 3667367,
+          "normalized_delta": 0.004093862658152422,
           "relation": "dominance"
         }
       },
-      "normalization_denominator": 21932004,
-      "reference_hypervolume": 2010730
+      "normalization_denominator": 24535508,
+      "reference_hypervolume": 3566922
     },
     "uniform_n8_s0": {
       "case_id": "uniform_n8_s0",
@@ -883,27 +883,27 @@
       "modes": {
         "balanced": {
           "hypervolume": 289469,
-          "normalized_delta": 0.0,
-          "relation": "tie"
+          "normalized_delta": 0.0067913621059959356,
+          "relation": "dominance"
         },
         "fast": {
           "hypervolume": 288081,
-          "normalized_delta": -0.00022263605581299855,
-          "relation": "loss"
+          "normalized_delta": 0.006568726050182937,
+          "relation": "dominance"
         },
         "provably-good": {
           "hypervolume": 38646,
-          "normalized_delta": -0.04023216385243785,
+          "normalized_delta": -0.033440801746441914,
           "relation": "loss"
         },
         "quality": {
           "hypervolume": 289469,
-          "normalized_delta": 0.0,
-          "relation": "tie"
+          "normalized_delta": 0.0067913621059959356,
+          "relation": "dominance"
         }
       },
       "normalization_denominator": 6234390,
-      "reference_hypervolume": 289469
+      "reference_hypervolume": 247129
     }
   },
   "direction": "minimize",
