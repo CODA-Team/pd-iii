@@ -1,10 +1,10 @@
 cff-version: 1.2.0
 message: "If you use this software or its benchmark results, please cite it."
-title: "PD-III: A Rectilinear Cost–Radius Spanning-Tree Portfolio Solver"
+title: "HP-RCRST: A Height-Partition Algorithm for Rectilinear Cost–Radius Spanning Trees"
 type: software
 authors:
   - name: "CODA-Team"
-repository-code: "https://github.com/CODA-Team/pd-iii"
+repository-code: "https://github.com/CODA-Team/hp-rcrst"
 license: MIT
 version: 1.0.0
 date-released: 2026-07-19

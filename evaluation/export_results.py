@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Export complete, independently validated PD-III experiment records.
+"""Export complete, independently validated HP-RCRST experiment records.
 
 The exporter intentionally uses only the Python standard library.  It records
 the command, input, exit status, stdout, stderr, wall time, independently

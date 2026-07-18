@@ -1,6 +1,7 @@
-# PD-III
+# HP-RCRST
 
-PD-III is a deterministic C++20 portfolio solver for the terminal-only
+HP-RCRST (Height-Partition RCRST; formerly called PD-III in the internal
+research record) is a deterministic C++20 solver for the terminal-only
 rectilinear cost–radius spanning-tree problem (RCRST). It is packaged so the
 solver, tests, public benchmark, checker, recent baselines, completed Lean
 files, and paper-facing raw data can be reproduced from one repository.
@@ -9,7 +10,7 @@ files, and paper-facing raw data can be reproduced from one repository.
 
 The input is a set of distinct integer-coordinate terminals
 `v[0], …, v[n-1]`; terminal `0` is the root. An output is a rooted spanning
-tree over those terminals only. With Manhattan edge length, PD-III reports a
+tree over those terminals only. With Manhattan edge length, HP-RCRST reports a
 Pareto portfolio for:
 
 - `L`: total tree length;
@@ -187,5 +188,5 @@ results/      frozen raw outputs and tables generated only from raw data
 
 ## License
 
-PD-III is released under the MIT License. Third-party baseline directories
+HP-RCRST is released under the MIT License. Third-party baseline directories
 retain their own BSD-3-Clause license notices.

@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Build and freeze a compact, per-case PD-III component ablation."""
+"""Build and freeze a compact, per-case HP-RCRST component ablation."""
 
 from __future__ import annotations
 
