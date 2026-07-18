@@ -1,0 +1,70 @@
+{
+  "baseline_runtime": "not measured",
+  "build": {
+    "binary": "build/rcrst",
+    "flags": "-O3 -DNDEBUG -std=c++20 -Wall -Wextra -Wpedantic",
+    "native_arch_flags": false,
+    "portable": true,
+    "source": "src/rcrst.cpp"
+  },
+  "captured_utc": "2026-07-18T17:12:24.383812+00:00",
+  "checksum_or_signature_gate": false,
+  "compiler": {
+    "command": [
+      "c++",
+      "--version"
+    ],
+    "exit_code": 0,
+    "stderr": "",
+    "stdout": "Apple clang version 17.0.0 (clang-1700.0.13.3)\nTarget: x86_64-apple-darwin24.6.0\nThread model: posix\nInstalledDir: /Library/Developer/CommandLineTools/usr/bin\n"
+  },
+  "git": {
+    "commit_command": {
+      "command": [
+        "git",
+        "rev-parse",
+        "HEAD"
+      ],
+      "exit_code": 0,
+      "stderr": "",
+      "stdout": "8faa908d6f0f9e50c3ec89c55a229e61c66346f6\n"
+    },
+    "status_command": {
+      "command": [
+        "git",
+        "status",
+        "--short"
+      ],
+      "exit_code": 0,
+      "stderr": "",
+      "stdout": "?? .gitignore\n?? CITATION.cff\n?? Makefile\n?? README.md\n?? baselines/\n?? benchmarks/\n?? docs/\n?? evaluation/\n?? formal/\n?? prompts/\n?? results/\n?? src/\n?? tests/\n"
+    }
+  },
+  "platform": {
+    "machine": "x86_64",
+    "processor": "i386",
+    "python": "3.14.0",
+    "release": "24.6.0",
+    "system": "Darwin",
+    "version": "Darwin Kernel Version 24.6.0: Mon Jul 14 11:29:54 PDT 2025; root:xnu-11417.140.69~1/RELEASE_ARM64_T8122"
+  },
+  "thread_environment": {
+    "LANG": "C",
+    "LC_ALL": "C",
+    "MKL_NUM_THREADS": "1",
+    "OMP_NUM_THREADS": "1",
+    "OPENBLAS_NUM_THREADS": "1",
+    "PYTHONHASHSEED": "0",
+    "VECLIB_MAXIMUM_THREADS": "1"
+  },
+  "timing_protocol": {
+    "boundary": "wall clock from immediately before process creation through process reap and output flush",
+    "clock": "time.perf_counter_ns",
+    "heldout_repeats": 1,
+    "peak_rss": "per-child wait4 ru_maxrss; bytes on macOS, KiB converted to bytes on other Unix hosts",
+    "quality_repeats": 1,
+    "scaling_repeats": 3,
+    "timeout_seconds_per_invocation": 120.0,
+    "warm_up": "none; every invocation is retained"
+  }
+}

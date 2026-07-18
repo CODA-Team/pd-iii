@@ -1,0 +1,14 @@
+{
+  "cases": 30,
+  "dataset": "benchmarks/scaling_instances.jsonl",
+  "failures": 0,
+  "invocations": 360,
+  "modes": [
+    "provably-good",
+    "fast",
+    "balanced",
+    "quality"
+  ],
+  "peak_rss_available": true,
+  "repeats": 3
+}

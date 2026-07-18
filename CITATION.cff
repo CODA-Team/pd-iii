@@ -1,0 +1,10 @@
+cff-version: 1.2.0
+message: "If you use this software or its benchmark results, please cite it."
+title: "PD-III: A Rectilinear Cost–Radius Spanning-Tree Portfolio Solver"
+type: software
+authors:
+  - name: "CODA-Team"
+repository-code: "https://github.com/CODA-Team/pd-iii"
+license: MIT
+version: 1.0.0
+date-released: 2026-07-19

@@ -1,0 +1,9 @@
+/build/
+/baselines/bin/
+/formal/.lake/
+/.cache/
+**/__pycache__/
+*.py[cod]
+*.o
+.DS_Store
+/results/logs/*.tmp

@@ -1,0 +1,422 @@
+{
+  "cases": 50,
+  "dataset": "benchmarks/heldout_instances.jsonl",
+  "per_case": [
+    {
+      "case_id": "held_uniform_n6_r0",
+      "relations": {
+        "balanced->quality": "tie",
+        "fast->balanced": "tie",
+        "provably-good->fast": "dominance"
+      }
+    },
+    {
+      "case_id": "held_uniform_n6_r1",
+      "relations": {
+        "balanced->quality": "tie",
+        "fast->balanced": "tie",
+        "provably-good->fast": "dominance"
+      }
+    },
+    {
+      "case_id": "held_uniform_n6_r2",
+      "relations": {
+        "balanced->quality": "tie",
+        "fast->balanced": "dominance",
+        "provably-good->fast": "dominance"
+      }
+    },
+    {
+      "case_id": "held_uniform_n10_r0",
+      "relations": {
+        "balanced->quality": "tie",
+        "fast->balanced": "dominance",
+        "provably-good->fast": "dominance"
+      }
+    },
+    {
+      "case_id": "held_uniform_n10_r1",
+      "relations": {
+        "balanced->quality": "tie",
+        "fast->balanced": "dominance",
+        "provably-good->fast": "dominance"
+      }
+    },
+    {
+      "case_id": "held_uniform_n10_r2",
+      "relations": {
+        "balanced->quality": "tie",
+        "fast->balanced": "dominance",
+        "provably-good->fast": "dominance"
+      }
+    },
+    {
+      "case_id": "held_uniform_n16_r0",
+      "relations": {
+        "balanced->quality": "tie",
+        "fast->balanced": "dominance",
+        "provably-good->fast": "dominance"
+      }
+    },
+    {
+      "case_id": "held_uniform_n16_r1",
+      "relations": {
+        "balanced->quality": "tie",
+        "fast->balanced": "dominance",
+        "provably-good->fast": "dominance"
+      }
+    },
+    {
+      "case_id": "held_uniform_n16_r2",
+      "relations": {
+        "balanced->quality": "tie",
+        "fast->balanced": "dominance",
+        "provably-good->fast": "dominance"
+      }
+    },
+    {
+      "case_id": "held_uniform_n24_r0",
+      "relations": {
+        "balanced->quality": "tie",
+        "fast->balanced": "dominance",
+        "provably-good->fast": "dominance"
+      }
+    },
+    {
+      "case_id": "held_uniform_n24_r1",
+      "relations": {
+        "balanced->quality": "tie",
+        "fast->balanced": "dominance",
+        "provably-good->fast": "dominance"
+      }
+    },
+    {
+      "case_id": "held_uniform_n24_r2",
+      "relations": {
+        "balanced->quality": "tie",
+        "fast->balanced": "dominance",
+        "provably-good->fast": "dominance"
+      }
+    },
+    {
+      "case_id": "held_uniform_n40_r0",
+      "relations": {
+        "balanced->quality": "tie",
+        "fast->balanced": "tie",
+        "provably-good->fast": "dominance"
+      }
+    },
+    {
+      "case_id": "held_uniform_n40_r1",
+      "relations": {
+        "balanced->quality": "tie",
+        "fast->balanced": "tie",
+        "provably-good->fast": "dominance"
+      }
+    },
+    {
+      "case_id": "held_uniform_n40_r2",
+      "relations": {
+        "balanced->quality": "tie",
+        "fast->balanced": "tie",
+        "provably-good->fast": "dominance"
+      }
+    },
+    {
+      "case_id": "held_uniform_n64_r0",
+      "relations": {
+        "balanced->quality": "dominance",
+        "fast->balanced": "tie",
+        "provably-good->fast": "dominance"
+      }
+    },
+    {
+      "case_id": "held_uniform_n64_r1",
+      "relations": {
+        "balanced->quality": "tie",
+        "fast->balanced": "tie",
+        "provably-good->fast": "dominance"
+      }
+    },
+    {
+      "case_id": "held_uniform_n64_r2",
+      "relations": {
+        "balanced->quality": "dominance",
+        "fast->balanced": "tie",
+        "provably-good->fast": "dominance"
+      }
+    },
+    {
+      "case_id": "held_uniform_n96_r0",
+      "relations": {
+        "balanced->quality": "tie",
+        "fast->balanced": "tie",
+        "provably-good->fast": "dominance"
+      }
+    },
+    {
+      "case_id": "held_uniform_n96_r1",
+      "relations": {
+        "balanced->quality": "tie",
+        "fast->balanced": "tie",
+        "provably-good->fast": "dominance"
+      }
+    },
+    {
+      "case_id": "held_uniform_n96_r2",
+      "relations": {
+        "balanced->quality": "tie",
+        "fast->balanced": "tie",
+        "provably-good->fast": "dominance"
+      }
+    },
+    {
+      "case_id": "held_cluster3_n12_r0",
+      "relations": {
+        "balanced->quality": "tie",
+        "fast->balanced": "tie",
+        "provably-good->fast": "dominance"
+      }
+    },
+    {
+      "case_id": "held_cluster3_n12_r1",
+      "relations": {
+        "balanced->quality": "tie",
+        "fast->balanced": "dominance",
+        "provably-good->fast": "dominance"
+      }
+    },
+    {
+      "case_id": "held_cluster3_n12_r2",
+      "relations": {
+        "balanced->quality": "tie",
+        "fast->balanced": "dominance",
+        "provably-good->fast": "dominance"
+      }
+    },
+    {
+      "case_id": "held_cluster3_n24_r0",
+      "relations": {
+        "balanced->quality": "tie",
+        "fast->balanced": "dominance",
+        "provably-good->fast": "dominance"
+      }
+    },
+    {
+      "case_id": "held_cluster3_n24_r1",
+      "relations": {
+        "balanced->quality": "tie",
+        "fast->balanced": "dominance",
+        "provably-good->fast": "dominance"
+      }
+    },
+    {
+      "case_id": "held_cluster3_n24_r2",
+      "relations": {
+        "balanced->quality": "tie",
+        "fast->balanced": "dominance",
+        "provably-good->fast": "dominance"
+      }
+    },
+    {
+      "case_id": "held_cluster3_n48_r0",
+      "relations": {
+        "balanced->quality": "dominance",
+        "fast->balanced": "tie",
+        "provably-good->fast": "dominance"
+      }
+    },
+    {
+      "case_id": "held_cluster3_n48_r1",
+      "relations": {
+        "balanced->quality": "tie",
+        "fast->balanced": "tie",
+        "provably-good->fast": "dominance"
+      }
+    },
+    {
+      "case_id": "held_cluster3_n48_r2",
+      "relations": {
+        "balanced->quality": "tie",
+        "fast->balanced": "tie",
+        "provably-good->fast": "dominance"
+      }
+    },
+    {
+      "case_id": "held_cluster3_n80_r0",
+      "relations": {
+        "balanced->quality": "tie",
+        "fast->balanced": "tie",
+        "provably-good->fast": "dominance"
+      }
+    },
+    {
+      "case_id": "held_cluster3_n80_r1",
+      "relations": {
+        "balanced->quality": "tie",
+        "fast->balanced": "tie",
+        "provably-good->fast": "mixed"
+      }
+    },
+    {
+      "case_id": "held_cluster3_n80_r2",
+      "relations": {
+        "balanced->quality": "tie",
+        "fast->balanced": "tie",
+        "provably-good->fast": "mixed"
+      }
+    },
+    {
+      "case_id": "held_nearline_n16_r0",
+      "relations": {
+        "balanced->quality": "tie",
+        "fast->balanced": "dominance",
+        "provably-good->fast": "dominance"
+      }
+    },
+    {
+      "case_id": "held_nearline_n16_r1",
+      "relations": {
+        "balanced->quality": "tie",
+        "fast->balanced": "dominance",
+        "provably-good->fast": "dominance"
+      }
+    },
+    {
+      "case_id": "held_nearline_n32_r0",
+      "relations": {
+        "balanced->quality": "tie",
+        "fast->balanced": "dominance",
+        "provably-good->fast": "dominance"
+      }
+    },
+    {
+      "case_id": "held_nearline_n32_r1",
+      "relations": {
+        "balanced->quality": "tie",
+        "fast->balanced": "dominance",
+        "provably-good->fast": "dominance"
+      }
+    },
+    {
+      "case_id": "held_nearline_n64_r0",
+      "relations": {
+        "balanced->quality": "dominance",
+        "fast->balanced": "tie",
+        "provably-good->fast": "dominance"
+      }
+    },
+    {
+      "case_id": "held_nearline_n64_r1",
+      "relations": {
+        "balanced->quality": "dominance",
+        "fast->balanced": "tie",
+        "provably-good->fast": "dominance"
+      }
+    },
+    {
+      "case_id": "held_nearline_n96_r0",
+      "relations": {
+        "balanced->quality": "tie",
+        "fast->balanced": "tie",
+        "provably-good->fast": "dominance"
+      }
+    },
+    {
+      "case_id": "held_nearline_n96_r1",
+      "relations": {
+        "balanced->quality": "dominance",
+        "fast->balanced": "tie",
+        "provably-good->fast": "dominance"
+      }
+    },
+    {
+      "case_id": "held_grid_6x6_corner",
+      "relations": {
+        "balanced->quality": "tie",
+        "fast->balanced": "tie",
+        "provably-good->fast": "tie"
+      }
+    },
+    {
+      "case_id": "held_grid_8x8_corner",
+      "relations": {
+        "balanced->quality": "tie",
+        "fast->balanced": "tie",
+        "provably-good->fast": "tie"
+      }
+    },
+    {
+      "case_id": "held_grid_10x10_corner",
+      "relations": {
+        "balanced->quality": "tie",
+        "fast->balanced": "tie",
+        "provably-good->fast": "tie"
+      }
+    },
+    {
+      "case_id": "held_comb_n20",
+      "relations": {
+        "balanced->quality": "tie",
+        "fast->balanced": "dominance",
+        "provably-good->fast": "dominance"
+      }
+    },
+    {
+      "case_id": "held_comb_n40",
+      "relations": {
+        "balanced->quality": "tie",
+        "fast->balanced": "tie",
+        "provably-good->fast": "dominance"
+      }
+    },
+    {
+      "case_id": "held_comb_n80",
+      "relations": {
+        "balanced->quality": "dominance",
+        "fast->balanced": "tie",
+        "provably-good->fast": "dominance"
+      }
+    },
+    {
+      "case_id": "held_radial_n24",
+      "relations": {
+        "balanced->quality": "tie",
+        "fast->balanced": "dominance",
+        "provably-good->fast": "dominance"
+      }
+    },
+    {
+      "case_id": "held_radial_n48",
+      "relations": {
+        "balanced->quality": "dominance",
+        "fast->balanced": "tie",
+        "provably-good->fast": "mixed"
+      }
+    },
+    {
+      "case_id": "held_radial_n96",
+      "relations": {
+        "balanced->quality": "dominance",
+        "fast->balanced": "tie",
+        "provably-good->fast": "dominance"
+      }
+    }
+  ],
+  "repeats": 1,
+  "transition_counts": {
+    "balanced->quality": {
+      "dominance": 9,
+      "tie": 41
+    },
+    "fast->balanced": {
+      "dominance": 21,
+      "tie": 29
+    },
+    "provably-good->fast": {
+      "dominance": 44,
+      "mixed": 3,
+      "tie": 3
+    }
+  }
+}

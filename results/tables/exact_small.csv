@@ -1,0 +1,17 @@
+case_id,n,labeled_trees_enumerated,oracle_points,oracle_wall_time_ms,mode,relation_to_oracle,missing_oracle_points,portfolio_size,solver_wall_time_ms
+exact_n6_a,6,1296,4,10.562167,balanced,tie,0,4,13.157375
+exact_n6_a,6,1296,4,10.562167,fast,tie,0,4,6.703958
+exact_n6_a,6,1296,4,10.562167,provably-good,loss,2,2,104.393084
+exact_n6_a,6,1296,4,10.562167,quality,tie,0,4,13.348375
+exact_n6_b,6,1296,2,9.980667,balanced,tie,0,2,13.043292
+exact_n6_b,6,1296,2,9.980667,fast,tie,0,2,6.660709
+exact_n6_b,6,1296,2,9.980667,provably-good,loss,1,2,6.264041
+exact_n6_b,6,1296,2,9.980667,quality,tie,0,2,11.699959
+exact_n6_c,6,1296,3,10.117333,balanced,tie,0,3,11.797125
+exact_n6_c,6,1296,3,10.117333,fast,tie,0,3,5.341666
+exact_n6_c,6,1296,3,10.117333,provably-good,loss,1,2,4.652208
+exact_n6_c,6,1296,3,10.117333,quality,tie,0,3,11.525334
+exact_n8_cutoff,8,262144,2,2757.707334,balanced,tie,0,2,382.781583
+exact_n8_cutoff,8,262144,2,2757.707334,fast,tie,0,2,6.854625
+exact_n8_cutoff,8,262144,2,2757.707334,provably-good,loss,1,2,6.911459
+exact_n8_cutoff,8,262144,2,2757.707334,quality,tie,0,2,377.564416

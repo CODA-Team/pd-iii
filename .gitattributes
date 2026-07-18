@@ -1,0 +1,3 @@
+# Preserve upstream baseline formatting; do not rewrite author source.
+baselines/pdrev_author/** -whitespace
+baselines/mspd_mss_terminal/** -whitespace

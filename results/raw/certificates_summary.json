@@ -1,0 +1,10 @@
+{
+  "cases": 78,
+  "datasets": [
+    "quality",
+    "heldout"
+  ],
+  "dominator": 12,
+  "failures": 0,
+  "original": 66
+}

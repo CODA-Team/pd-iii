@@ -1,0 +1,145 @@
+[
+  {
+    "command": [
+      "c++",
+      "-O3",
+      "-DNDEBUG",
+      "-std=c++20",
+      "-Wall",
+      "-Wextra",
+      "-Wpedantic",
+      "/Users/kerenzhu/Documents/projects/prim-dijstra/pd-iii/src/rcrst.cpp",
+      "-o",
+      "/Users/kerenzhu/Documents/projects/prim-dijstra/pd-iii/build/ablation/production"
+    ],
+    "cwd": "/Users/kerenzhu/Documents/projects/prim-dijstra/pd-iii",
+    "definitions": [],
+    "exit_code": 0,
+    "stderr": "",
+    "stdout": "",
+    "variant": "production"
+  },
+  {
+    "command": [
+      "c++",
+      "-O3",
+      "-DNDEBUG",
+      "-std=c++20",
+      "-Wall",
+      "-Wextra",
+      "-Wpedantic",
+      "-DRCRST_ABLATE_ALL_SEARCH",
+      "/Users/kerenzhu/Documents/projects/prim-dijstra/pd-iii/src/rcrst.cpp",
+      "-o",
+      "/Users/kerenzhu/Documents/projects/prim-dijstra/pd-iii/build/ablation/construction-only"
+    ],
+    "cwd": "/Users/kerenzhu/Documents/projects/prim-dijstra/pd-iii",
+    "definitions": [
+      "-DRCRST_ABLATE_ALL_SEARCH"
+    ],
+    "exit_code": 0,
+    "stderr": "/Users/kerenzhu/Documents/projects/prim-dijstra/pd-iii/src/rcrst.cpp:2151:16: warning: unused variable 'clustered_geometry' [-Wunused-variable]\n 2151 |     const bool clustered_geometry = !canonical_edge_lengths.empty() &&\n      |                ^~~~~~~~~~~~~~~~~~\n/Users/kerenzhu/Documents/projects/prim-dijstra/pd-iii/src/rcrst.cpp:2155:16: warning: unused variable 'deep_companion_geometry' [-Wunused-variable]\n 2155 |     const bool deep_companion_geometry = !canonical_edge_lengths.empty() &&\n      |                ^~~~~~~~~~~~~~~~~~~~~~~\n/Users/kerenzhu/Documents/projects/prim-dijstra/pd-iii/src/rcrst.cpp:2116:9: warning: unused parameter 'multibasin_trial_budget' [-Wunused-parameter]\n 2116 |     int multibasin_trial_budget = RCRST_QUALITY_BASIN_TRIALS,\n      |         ^\n/Users/kerenzhu/Documents/projects/prim-dijstra/pd-iii/src/rcrst.cpp:2117:10: warning: unused parameter 'companion_enabled' [-Wunused-parameter]\n 2117 |     bool companion_enabled = true\n      |          ^\n/Users/kerenzhu/Documents/projects/prim-dijstra/pd-iii/src/rcrst.cpp:580:8: warning: unused function 'pd_alpha_tree' [-Wunused-function]\n  580 | Parent pd_alpha_tree(const Metric& w, long long alpha_num, long long alpha_den) {\n      |        ^~~~~~~~~~~~~\n/Users/kerenzhu/Documents/projects/prim-dijstra/pd-iii/src/rcrst.cpp:747:8: warning: unused function 'depth_label_compress' [-Wunused-function]\n  747 | Parent depth_label_compress(Parent parent, const Metric& w, int rounds = 4) {\n      |        ^~~~~~~~~~~~~~~~~~~~\n/Users/kerenzhu/Documents/projects/prim-dijstra/pd-iii/src/rcrst.cpp:780:8: warning: unused function 'global_cap_last_tree' [-Wunused-function]\n  780 | Parent global_cap_last_tree(const Metric& w, const Parent& mst, i128 cap) {\n      |        ^~~~~~~~~~~~~~~~~~~~\n/Users/kerenzhu/Documents/projects/prim-dijstra/pd-iii/src/rcrst.cpp:1050:8: warning: unused function 'reparent_descent' [-Wunused-function]\n 1050 | Parent reparent_descent(Parent parent, const Metric& w, const Objective& objective, int limit) {\n      |        ^~~~~~~~~~~~~~~~\n/Users/kerenzhu/Documents/projects/prim-dijstra/pd-iii/src/rcrst.cpp:1123:8: warning: unused function 'component_exchange_descent' [-Wunused-function]\n 1123 | Parent component_exchange_descent(\n      |        ^~~~~~~~~~~~~~~~~~~~~~~~~~\n/Users/kerenzhu/Documents/projects/prim-dijstra/pd-iii/src/rcrst.cpp:1246:8: warning: unused function 'detour_exchange_descent' [-Wunused-function]\n 1246 | Parent detour_exchange_descent(\n      |        ^~~~~~~~~~~~~~~~~~~~~~~\n/Users/kerenzhu/Documents/projects/prim-dijstra/pd-iii/src/rcrst.cpp:1376:8: warning: unused function 'perturb_parent' [-Wunused-function]\n 1376 | Parent perturb_parent(Parent parent, const Metric& w, XorShift64& rng, int steps) {\n      |        ^~~~~~~~~~~~~~\n/Users/kerenzhu/Documents/projects/prim-dijstra/pd-iii/src/rcrst.cpp:1420:21: warning: unused function 'reparent_neighbors' [-Wunused-function]\n 1420 | std::vector<Parent> reparent_neighbors(const Parent& parent, const Metric& w) {\n      |                     ^~~~~~~~~~~~~~~~~~\n/Users/kerenzhu/Documents/projects/prim-dijstra/pd-iii/src/rcrst.cpp:1447:21: warning: unused function 'component_neighbor_frontier' [-Wunused-function]\n 1447 | std::vector<Parent> component_neighbor_frontier(\n      |                     ^~~~~~~~~~~~~~~~~~~~~~~~~~~\n/Users/kerenzhu/Documents/projects/prim-dijstra/pd-iii/src/rcrst.cpp:1575:21: warning: unused function 'cap_component_beam' [-Wunused-function]\n 1575 | std::vector<Parent> cap_component_beam(\n      |                     ^~~~~~~~~~~~~~~~~~\n/Users/kerenzhu/Documents/projects/prim-dijstra/pd-iii/src/rcrst.cpp:1632:21: warning: unused function 'cut_diverse_cap_mutations' [-Wunused-function]\n 1632 | std::vector<Parent> cut_diverse_cap_mutations(\n      |                     ^~~~~~~~~~~~~~~~~~~~~~~~~\n/Users/kerenzhu/Documents/projects/prim-dijstra/pd-iii/src/rcrst.cpp:1903:21: warning: unused function 'prufer_frontier' [-Wunused-function]\n 1903 | std::vector<Parent> prufer_frontier(const Metric& w) {\n      |                     ^~~~~~~~~~~~~~~\n/Users/kerenzhu/Documents/projects/prim-dijstra/pd-iii/src/rcrst.cpp:1949:15: warning: unused function 'coordinate_seed' [-Wunused-function]\n 1949 | std::uint64_t coordinate_seed(const std::vector<Point>& points) {\n      |               ^~~~~~~~~~~~~~~\n17 warnings generated.\n",
+    "stdout": "",
+    "variant": "construction-only"
+  },
+  {
+    "command": [
+      "c++",
+      "-O3",
+      "-DNDEBUG",
+      "-std=c++20",
+      "-Wall",
+      "-Wextra",
+      "-Wpedantic",
+      "-DRCRST_QUALITY_EXHAUSTIVE_N=0",
+      "/Users/kerenzhu/Documents/projects/prim-dijstra/pd-iii/src/rcrst.cpp",
+      "-o",
+      "/Users/kerenzhu/Documents/projects/prim-dijstra/pd-iii/build/ablation/fixed-light"
+    ],
+    "cwd": "/Users/kerenzhu/Documents/projects/prim-dijstra/pd-iii",
+    "definitions": [
+      "-DRCRST_QUALITY_EXHAUSTIVE_N=0"
+    ],
+    "exit_code": 0,
+    "stderr": "",
+    "stdout": "",
+    "variant": "fixed-light"
+  },
+  {
+    "command": [
+      "c++",
+      "-O3",
+      "-DNDEBUG",
+      "-std=c++20",
+      "-Wall",
+      "-Wextra",
+      "-Wpedantic",
+      "-DRCRST_ABLATE_DEEP_SEARCH",
+      "/Users/kerenzhu/Documents/projects/prim-dijstra/pd-iii/src/rcrst.cpp",
+      "-o",
+      "/Users/kerenzhu/Documents/projects/prim-dijstra/pd-iii/build/ablation/no-deep-search"
+    ],
+    "cwd": "/Users/kerenzhu/Documents/projects/prim-dijstra/pd-iii",
+    "definitions": [
+      "-DRCRST_ABLATE_DEEP_SEARCH"
+    ],
+    "exit_code": 0,
+    "stderr": "/Users/kerenzhu/Documents/projects/prim-dijstra/pd-iii/src/rcrst.cpp:2155:16: warning: unused variable 'deep_companion_geometry' [-Wunused-variable]\n 2155 |     const bool deep_companion_geometry = !canonical_edge_lengths.empty() &&\n      |                ^~~~~~~~~~~~~~~~~~~~~~~\n/Users/kerenzhu/Documents/projects/prim-dijstra/pd-iii/src/rcrst.cpp:1420:21: warning: unused function 'reparent_neighbors' [-Wunused-function]\n 1420 | std::vector<Parent> reparent_neighbors(const Parent& parent, const Metric& w) {\n      |                     ^~~~~~~~~~~~~~~~~~\n/Users/kerenzhu/Documents/projects/prim-dijstra/pd-iii/src/rcrst.cpp:1447:21: warning: unused function 'component_neighbor_frontier' [-Wunused-function]\n 1447 | std::vector<Parent> component_neighbor_frontier(\n      |                     ^~~~~~~~~~~~~~~~~~~~~~~~~~~\n/Users/kerenzhu/Documents/projects/prim-dijstra/pd-iii/src/rcrst.cpp:1575:21: warning: unused function 'cap_component_beam' [-Wunused-function]\n 1575 | std::vector<Parent> cap_component_beam(\n      |                     ^~~~~~~~~~~~~~~~~~\n/Users/kerenzhu/Documents/projects/prim-dijstra/pd-iii/src/rcrst.cpp:1632:21: warning: unused function 'cut_diverse_cap_mutations' [-Wunused-function]\n 1632 | std::vector<Parent> cut_diverse_cap_mutations(\n      |                     ^~~~~~~~~~~~~~~~~~~~~~~~~\n5 warnings generated.\n",
+    "stdout": "",
+    "variant": "no-deep-search"
+  },
+  {
+    "command": [
+      "c++",
+      "-O3",
+      "-DNDEBUG",
+      "-std=c++20",
+      "-Wall",
+      "-Wextra",
+      "-Wpedantic",
+      "-DRCRST_ABLATE_COMPONENT_EXCHANGE",
+      "/Users/kerenzhu/Documents/projects/prim-dijstra/pd-iii/src/rcrst.cpp",
+      "-o",
+      "/Users/kerenzhu/Documents/projects/prim-dijstra/pd-iii/build/ablation/no-component-exchange"
+    ],
+    "cwd": "/Users/kerenzhu/Documents/projects/prim-dijstra/pd-iii",
+    "definitions": [
+      "-DRCRST_ABLATE_COMPONENT_EXCHANGE"
+    ],
+    "exit_code": 0,
+    "stderr": "",
+    "stdout": "",
+    "variant": "no-component-exchange"
+  },
+  {
+    "command": [
+      "c++",
+      "-O3",
+      "-DNDEBUG",
+      "-std=c++20",
+      "-Wall",
+      "-Wextra",
+      "-Wpedantic",
+      "-DRCRST_QUALITY_BASIN_TRIALS=16",
+      "-DRCRST_COMPANION_BASIN_TRIALS=16",
+      "-DRCRST_COMPANION_CLUSTERED_BASIN_TRIALS=16",
+      "-DRCRST_QUALITY_SEED_LIMIT=16",
+      "-DRCRST_COMPANION_SEED_LIMIT=12",
+      "/Users/kerenzhu/Documents/projects/prim-dijstra/pd-iii/src/rcrst.cpp",
+      "-o",
+      "/Users/kerenzhu/Documents/projects/prim-dijstra/pd-iii/build/ablation/reduced-starts"
+    ],
+    "cwd": "/Users/kerenzhu/Documents/projects/prim-dijstra/pd-iii",
+    "definitions": [
+      "-DRCRST_QUALITY_BASIN_TRIALS=16",
+      "-DRCRST_COMPANION_BASIN_TRIALS=16",
+      "-DRCRST_COMPANION_CLUSTERED_BASIN_TRIALS=16",
+      "-DRCRST_QUALITY_SEED_LIMIT=16",
+      "-DRCRST_COMPANION_SEED_LIMIT=12"
+    ],
+    "exit_code": 0,
+    "stderr": "",
+    "stdout": "",
+    "variant": "reduced-starts"
+  }
+]
